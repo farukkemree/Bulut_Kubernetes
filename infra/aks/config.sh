@@ -2,8 +2,10 @@
 export RG="${RG:-proje7-rg}"
 # Azure for Students "Allowed resource deployment regions" politikası yalnızca
 # switzerlandnorth, spaincentral, polandcentral, belgiumcentral, italynorth bölgelerine
-# izin veriyor (00-check.sh ile görülebilir). Bu yüzden italynorth seçildi.
-export LOCATION="${LOCATION:-italynorth}"
+# izin veriyor (00-check.sh ile görülebilir). Ayrıca AKS her bölgede farklı VM boyutlarına
+# izin veriyor: italynorth'ta yalnızca v7 serisi (kotası 0) ve F2 vardı, spaincentral'da
+# B2s_v2 serbest. Bu yüzden spaincentral seçildi.
+export LOCATION="${LOCATION:-spaincentral}"
 export CLUSTER="${CLUSTER:-autoscale-aks}"
 # ACR adı küresel olarak benzersiz olmalı (sadece küçük harf+rakam, 5-50 karakter).
 export ACR="${ACR:?ACR adını ayarla, ör: export ACR=proje7acrfaruk}"

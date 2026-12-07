@@ -98,7 +98,7 @@ flowchart LR
 
 **Neden Azure?** Proje tanımında AKS ve GKE seçenekleri yer alıyor. **Azure for Students** aboneliği kredi kartı istemeden 100 USD kredi verir ve kredi bitince ücret çekmek yerine aboneliği durdurur; öğrenci için maliyet riski yoktur. AKS'in ücretsiz kontrol katmanı sayesinde kredi yalnızca düğüm VM'leri için harcanır. Google Cloud (GKE) kullanmak isteyenler için `infra/gke/` altında aynı deneyi kuran betikler de bulunur.
 
-**Neden italynorth, Standard_B2s_v2 ve en fazla 3 düğüm?** Azure for Students aboneliğindeki "Allowed resource deployment regions" politikası yalnızca switzerlandnorth, spaincentral, polandcentral, belgiumcentral ve italynorth bölgelerine izin verir (westeurope yasaktır). Kota bölge başına toplam 6 vCPU; BS ailesi (B2s) için 4, Bsv2 ailesi için 10 vCPU'dur. B2s ile en fazla 2 düğüm açılabilirken B2s_v2 (2 vCPU, 8 GB) ile 3 düğüm = 6 vCPU kotaya tam sığar. Bu sınır, Cluster Autoscaler'ın 1 → 2 → 3 düğüme çıkışını göstermek için yeterlidir.
+**Neden spaincentral, Standard_B2s_v2 ve en fazla 3 düğüm?** Azure for Students aboneliğindeki "Allowed resource deployment regions" politikası yalnızca switzerlandnorth, spaincentral, polandcentral, belgiumcentral ve italynorth bölgelerine izin verir (westeurope yasaktır). Kota bölge başına toplam 6 vCPU; BS ailesi (B2s) için 4, Bsv2 ailesi için 10 vCPU'dur. B2s ile en fazla 2 düğüm açılabilirken B2s_v2 (2 vCPU, 8 GB) ile 3 düğüm = 6 vCPU kotaya tam sığar. Ayrıca AKS her bölgede farklı VM boyutlarına izin veriyor: ilk denenen italynorth'ta yalnızca kotası 0 olan v7 serisi ve F2 kullanılabiliyordu; spaincentral'da B2s_v2 serbest olduğu için küme **spaincentral**'da kuruldu. Bu sınır, Cluster Autoscaler'ın 1 → 2 → 3 düğüme çıkışını göstermek için yeterlidir.
 
 **Uygulama:** `app/main.py` içindeki FastAPI servisi `/work?n=1000000` isteğinde n'ye kadar asal sayıları saf Python döngüsüyle sayar. Bilerek CPU yoğun yazılmıştır, böylece her istek ölçülebilir CPU tüketir ve HPA tetiklenir. Yanıtta isteği işleyen pod ve düğüm adı döner; yük dengelemenin farklı podlara dağıldığı buradan görülebilir.
 
@@ -209,7 +209,7 @@ python3 monitoring/plot_results.py --cluster results/cluster.csv --k6 results/k6
 | HPA scale-down | 120 sn stabilizasyon, 30 sn'de en fazla %50 azaltma |
 | Düğüm tipi | Standard_B2s_v2 (2 vCPU, 8 GB) |
 | Cluster Autoscaler | min 1 / max 3 düğüm, scan-interval 10 sn, scale-down-unneeded-time 3 dk |
-| Bölge | italynorth (öğrenci politikasının izin verdiği bölgelerden) |
+| Bölge | spaincentral (öğrenci politikasının izin verdiği bölgelerden) |
 
 ## 7. Sonuçlar
 
@@ -244,7 +244,7 @@ python3 monitoring/plot_results.py --cluster results/cluster.csv --k6 results/k6
 - **Otomatik ölçekleme maliyeti** = Σ (her ölçüm aralığındaki düğüm sayısı × aralık süresi) × düğüm saatlik fiyatı
 - **Sabit kapasite maliyeti** = tepe yük için gereken düğüm sayısı (3) × toplam süre × saatlik fiyat
 
-Fiyat varsayımları (Italy North, isteğe bağlı fiyatlandırma; deney tarihinde [Azure fiyat hesaplayıcısından](https://azure.microsoft.com/pricing/calculator/) kontrol edilmeli):
+Fiyat varsayımları (Spain Central, isteğe bağlı fiyatlandırma; deney tarihinde [Azure fiyat hesaplayıcısından](https://azure.microsoft.com/pricing/calculator/) kontrol edilmeli):
 
 | Kalem | Yaklaşık fiyat |
 |---|---|
@@ -302,7 +302,8 @@ Betik `proje7-rg` kaynak grubunu (küme, ACR, Log Analytics çalışma alanı, I
 - Varsayılan HPA scale-down penceresi 5 dk, Cluster Autoscaler'ın boş düğüm bekleme süresi 10 dk'dır; demoda küçülmeyi göstermek için sırasıyla 120 sn ve 3 dk'ya indirildi.
 - Cluster Autoscaler pod'un **gerçek CPU kullanımına değil, `requests` değerine** bakarak karar verir; bu yüzden requests değeri gerçekçi seçilmelidir.
 - Öğrenci aboneliklerinde bölge ve VM boyutu politikaları ile düşük vCPU kotası vardır; `00-check.sh` bunları kurulumdan önce gösterir.
-- İlk `az aks create` denemesi `RequestDisallowedByAzure` hatasıyla başarısız oldu: Container Insights eklentisi varsayılan Log Analytics çalışma alanını East US bölgesinde açmaya çalıştı ve bölge politikası buna izin vermedi. Çözüm olarak çalışma alanı italynorth'ta elle oluşturulup `--workspace-resource-id` ile kümeye verildi.
+- İkinci denemede `The VM size of Standard_B2s_v2 is not allowed in your subscription in location 'italynorth'` hatası alındı. Geçersiz bir VM boyutuyla `az aks create` çalıştırıldığında Azure izinli boyutları hata mesajında listeliyor; bu yöntemle diğer izinli bölgeler tarandı ve spaincentral seçildi (`00-check.sh` bu taramayı otomatik yapar).
+- İlk `az aks create` denemesi `RequestDisallowedByAzure` hatasıyla başarısız oldu: Container Insights eklentisi varsayılan Log Analytics çalışma alanını East US bölgesinde açmaya çalıştı ve bölge politikası buna izin vermedi. Çözüm olarak çalışma alanı izinli bir bölgede elle oluşturulup `--workspace-resource-id` ile kümeye verildi.
 - SONUÇ_YAZ: deney sırasında karşılaşılan ek sorunlar.
 
 ## 12. Yapay zekâ kullanım beyanı
