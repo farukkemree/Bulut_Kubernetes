@@ -6,7 +6,7 @@ Bu depo, bir REST API'nin **Azure Kubernetes Service (AKS)** üzerinde çalışt
 
 Bu README aynı zamanda proje raporudur.
 
-> ⚠️ **"SONUÇ_YAZ" ile işaretli alanlar deney yapıldıktan sonra gerçek ölçümlerle doldurulacaktır.** `monitoring/plot_results.py` çıktısı (`results/summary.md`) bu alanlar için gereken sayıları üretir.
+> Deney 7 Aralık 2026'da Azure for Students aboneliğinde (AKS, spaincentral) yapılmıştır. Ham veriler `results/` klasöründedir: `cluster.csv` (5 sn'de bir pod/düğüm/HPA durumu), `k6.csv.gz` (her isteğin ölçümü), `k6-output.txt` (k6 özeti), `summary.md` ve `autoscaling.png`.
 
 ---
 
@@ -222,21 +222,29 @@ python3 monitoring/plot_results.py --cluster results/cluster.csv --k6 results/k6
 
 ![Otomatik ölçekleme grafiği](results/autoscaling.png)
 
-*Şekil 1 – Üstten alta: hazır/hedef/bekleyen pod sayısı, düğüm sayısı, ortalama CPU, yanıt süresi (p50/p95) ve istek hızı.* (SONUÇ_YAZ: grafik deneyden sonra eklenecek)
+*Şekil 1 – Üstten alta: hazır/hedef/bekleyen pod sayısı, düğüm sayısı, ortalama CPU, yanıt süresi (p50/p95) ve istek hızı. k6 testi 0,5. dakikada başlayıp 13,5. dakikada bitti; sonraki 10 dakika ölçek küçültme izlendi.*
 
 | Ölçüm | Değer |
 |---|---|
-| Pod sayısı (min → max) | SONUÇ_YAZ |
-| Düğüm sayısı (min → max) | SONUÇ_YAZ |
-| Yük başlangıcından ilk pod artışına kadar geçen süre | SONUÇ_YAZ |
-| İlk Pending pod'dan yeni düğümün Ready olmasına kadar geçen süre | SONUÇ_YAZ |
-| Yük bitiminden pod sayısının min'e dönmesine kadar | SONUÇ_YAZ |
-| Yük bitiminden düğüm sayısının min'e dönmesine kadar | SONUÇ_YAZ |
-| Toplam istek / hata oranı | SONUÇ_YAZ |
-| Yanıt süresi p50 / p95 / p99 | SONUÇ_YAZ |
-| Ölçekleme sırasındaki en yüksek p95 (10 sn'lik dilim) | SONUÇ_YAZ |
+| Pod sayısı (hazır, min → max) | 2 → 12 (HPA'nın istediği en yüksek değer 26) |
+| Düğüm sayısı (min → max) | 1 → 3 (kotanın izin verdiği üst sınır) |
+| Yük başlangıcından ilk pod artışına kadar geçen süre | ~1,6 dk (CPU %50'yi geçtiği an, 2,1. dk) |
+| İlk Pending pod'dan yeni düğümün Ready olmasına kadar geçen süre | 1. yeni düğüm: ~1,4 dk (2,1 → 3,5. dk), 2. yeni düğüm: ~1,5 dk (5,1 → 6,6. dk) |
+| Yük bitiminden pod sayısının min'e (2) dönmesine kadar | ~4,9 dk (13,5 → 18,4. dk) |
+| Yük bitiminden düğüm sayısının azalmasına kadar | 3 → 2 düğüm: ~7 dk (20,6. dk). 2 → 1 düğüme inilmedi (aşağıya bakınız) |
+| Toplam istek / hata oranı | 13 283 istek (ortalama 17 istek/sn, tepe ~27 istek/sn) / %0,96 |
+| Yanıt süresi p50 / p95 / p99 | 3 447 ms / 10 811 ms / 14 289 ms |
+| Ölçekleme sırasındaki en yüksek p95 (10 sn'lik dilim) | 24 328 ms (3,6. dk, ilk yeni düğüm gelmeden hemen önce) |
+| Tek istek, yüksüz | ~130–140 ms |
 
-**Yorum (deneyden sonra doldurulacak):** Yanıt süresinin yeni düğüm gelene kadar yükselip düğüm eklendikten sonra düştüğü, düğüm eklemenin pod eklemeye göre neden daha yavaş olduğu (VM açılışı + imaj çekme) ve ölçek küçültmenin neden bilinçli olarak yavaş tutulduğu (dalgalanmayı/flapping önlemek) burada tartışılır.
+**Yorum**
+
+1. **HPA hızlı tepki verdi.** Ortalama CPU %50 eşiğini geçtikten sonraki ilk ölçümde (15 sn içinde) hedef replika 2'den 6'ya çıktı. Yük arttıkça hedef 7 → 14 → 22 → 26'ya yükseldi.
+2. **Cluster Autoscaler, Pending podları görünce düğüm ekledi.** Bir podun Pending olmasından yeni VM'nin Ready olmasına kadar ~1,5 dakika geçti. Bu, pod eklemeye (saniyeler) göre çok daha yavaştır, çünkü önce bir VM açılması, Kubernetes'e katılması ve imajın çekilmesi gerekir. Grafikteki en yüksek gecikme (p95 ≈ 24 sn) tam da bu bekleme anına denk gelir. İkinci düğüm gelince gecikme belirgin biçimde düşmüştür.
+3. **Kapasite kotaya takıldı.** HPA 26 pod istedi, ancak öğrenci aboneliğinin 6 vCPU kotası nedeniyle küme en fazla 3 düğüme (≈ 12 pod) büyüyebildi. Testin geri kalanında 14 pod sürekli Pending kaldı, CPU kullanımı %100–150 aralığında seyretti ve p95 yanıt süresi 8–12 sn bandında kaldı. Bu, otomatik ölçeklemenin **ancak üst sınırlar (maxNodes, abonelik kotası) izin verdiği kadar** işe yaradığını gösteriyor. Gerçek bir sistemde bu yük için ya kota artırılmalı ya da kod hızlandırılmalıdır.
+4. **Aşırı yükte podlar yeniden başladı.** Her uygulama podu test sırasında 3 kez yeniden başladı (`RESTARTS 3`). Tek worker'lı uvicorn süreci CPU limitine (500m) dayandığında `/healthz` isteğine 1 sn içinde yanıt veremedi, `livenessProbe` başarısız sayıldı ve kubelet podu yeniden başlattı. Grafikteki "hazır pod" çizgisinin 2.–4. dakikalar arasında 1'e düşmesi bunun sonucudur. Çözüm: liveness için daha uzun `timeoutSeconds`/`failureThreshold`, ayrı bir sağlık kontrolü thread'i veya worker sayısını artırmak.
+5. **Ölçek küçültme bilinçli olarak yavaş.** Yük bitince HPA 120 sn'lik stabilizasyon penceresi dolana kadar bekledi, sonra 30 sn'de bir yarıya indirerek ~5 dakikada 2 poda döndü. Cluster Autoscaler ise boş kalan düğümü 3 dakikalık `scale-down-unneeded-time` sonrasında boşaltıp sildi (3 → 2). Bu yavaşlık, yükün kısa süreli düşüp tekrar arttığı durumlarda gereksiz açma-kapamayı (flapping) önler.
+6. **Neden 1 düğüme inmedi?** Cluster Autoscaler durumu `scaleDown: NoCandidates` gösterdi. Kalan iki düğümün her biri, `requests` toplamına göre %50 kullanım eşiğinin üzerinde: 2 uygulama podu (2 × 250m) + metrics-server, konnectivity-agent, Azure Monitor ajanı gibi sistem podları. Yani `minReplicas: 2` ve sistem podlarıyla birlikte kümenin dengeli hâli 2 düğümdür. 1 düğüme inmek için `minReplicas: 1` yapılabilir veya `scale-down-utilization-threshold` yükseltilebilir.
 
 **Konsol ekran görüntüleri** (`docs/` klasörüne eklenecek):
 - Kubernetes services → autoscale-aks → Node pools (otomatik ölçekleme 1–3, düğüm sayısının arttığı an)
@@ -262,7 +270,15 @@ Fiyat varsayımları (Spain Central, isteğe bağlı fiyatlandırma; deney tarih
 | 30 GB OS diski (düğüm başına) | ~1.5 USD/ay |
 | Log Analytics veri alımı | GB başına ücretli, kısa deneyde birkaç kuruş |
 
-**Deney sonucu:** SONUÇ_YAZ (`results/summary.md`'deki "Maliyet" bölümü)
+**Deney sonucu (23,5 dakikalık ölçüm penceresi):**
+
+| | Düğüm-saat | Düğüm maliyeti |
+|---|---|---|
+| Otomatik ölçekleme (gerçekleşen) | 0,96 | 0,043 USD |
+| Sürekli 3 düğüm açık olsaydı | 1,17 | 0,053 USD |
+| Fark | | %18,6 tasarruf |
+
+Bu kısa deneyde tasarruf %18,6'da kaldı, çünkü 23,5 dakikanın 13 dakikası yoğun yüktü ve küme bu sürenin çoğunda zaten tepe kapasitede (3 düğüm) çalıştı. Tasarruf, yükün zamanın küçük bir kısmında yoğun olduğu gerçek kullanımda büyür (aşağıdaki aylık projeksiyon). Deneyin sonunda küme 2 düğümde dengelendiği için gerçek boşta maliyeti 1 düğüm yerine 2 düğümdür.
 
 **Aylık projeksiyon:** Gün içinde yalnızca birkaç saat yoğun trafik alan bir servis için:
 
@@ -273,7 +289,7 @@ Fiyat varsayımları (Spain Central, isteğe bağlı fiyatlandırma; deney tarih
 
 Bu senaryoda otomatik ölçekleme düğüm maliyetini yaklaşık **%56** azaltır. Bedeli ise ölçekleme anında kısa süreli yanıt süresi artışıdır (yeni düğümün açılması birkaç dakika). Bunu azaltmak için `minReplicas` artırılabilir, düşük öncelikli "yer tutucu" (overprovisioning) podlar kullanılabilir; maliyeti daha da düşürmek için Spot VM'li ek düğüm havuzu eklenebilir.
 
-**Deney maliyeti:** SONUÇ_YAZ (Cost Management ekran görüntüsü). Kurulum + deney + silme 2–3 saat sürdüğü için beklenen maliyet 1 USD civarındadır ve öğrenci kredisinden düşer.
+**Deney maliyeti:** Kurulumdan silmeye kadar küme yaklaşık 1–1,5 saat açık kaldı. Düğüm, ACR Basic, yük dengeleyici ve Log Analytics ile birlikte toplam maliyetin 0,5 USD'nin altında olması beklenir ve öğrenci kredisinden düşer. Kesin tutar Azure faturalandırma verisi 24–48 saat içinde oluşunca Cost Management → Cost analysis ekranından alınıp `docs/` klasörüne ekran görüntüsü olarak eklenecektir.
 
 ## 9. Güvenlik ve dayanıklılık
 
@@ -313,7 +329,8 @@ Betik `proje7-rg` kaynak grubunu (küme, ACR, Log Analytics çalışma alanı, I
 - `az acr build` çalıştırıldığında `TasksOperationsNotAllowed` hatası alındı: öğrenci aboneliklerinde ACR Tasks kapalı. İmaj derleme GitHub Actions'a taşındı; ACR'ye yalnızca push yetkili, kapsamı sınırlı bir ACR token'ı ile bağlanılıyor.
 - GitHub Actions iş akışı "account is locked due to a billing issue" nedeniyle başlamadı. Yedek olarak imaj, AKS kümesinin içinde çalışan bir **Kaniko** pod'u ile derlenip ACR'ye gönderildi (`01c-build-in-cluster.sh`); kaynak kod pod'a tar olarak stdin'den aktarılır, Docker daemon gerekmez.
 - İlk `az aks create` denemesi `RequestDisallowedByAzure` hatasıyla başarısız oldu: Container Insights eklentisi varsayılan Log Analytics çalışma alanını East US bölgesinde açmaya çalıştı ve bölge politikası buna izin vermedi. Çözüm olarak çalışma alanı izinli bir bölgede elle oluşturulup `--workspace-resource-id` ile kümeye verildi.
-- SONUÇ_YAZ: deney sırasında karşılaşılan ek sorunlar.
+- Yük altında liveness probe başarısızlıkları nedeniyle podlar yeniden başladı (bkz. 7. bölüm, 4. madde).
+- Küme 2 düğümün altına inmedi; bunun nedeni `minReplicas` ve sistem podlarının `requests` toplamıdır (bkz. 7. bölüm, 6. madde).
 
 ## 12. Yapay zekâ kullanım beyanı
 
