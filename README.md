@@ -334,11 +334,22 @@ Betik `proje7-rg` kaynak grubunu (küme, ACR, Log Analytics çalışma alanı, I
 
 ## 12. Yapay zekâ kullanım beyanı
 
-Bu projede **Claude (Anthropic)** yapay zekâ asistanı kullanılmıştır:
+Bu projede **Claude (Anthropic)** yapay zekâ asistanı bir yardımcı olarak kullanılmıştır. İş bölümü şöyledir:
 
-- Uygulama kodu, Kubernetes manifestleri, kurulum/silme betikleri, k6 senaryosu, ölçüm ve grafik betikleri ile bu README'nin ilk taslağı Claude ile birlikte hazırlanmıştır.
-- Bulut hesabının açılması, kümenin kurulması, yük testinin çalıştırılması, ölçüm sonuçlarının yorumlanması, ekran görüntüleri ve demo videosu öğrenci tarafından yapılmıştır.
-- Üretilen tüm kod öğrenci tarafından okunmuş, çalıştırılmış ve gerektiğinde değiştirilmiştir.
+**Öğrencinin yaptıkları**
+- Ders dokümanındaki proje gereksinimlerinin belirlenmesi ve bulut sağlayıcısı olarak Azure for Students'ın seçilmesi,
+- Azure for Students aboneliğinin ve GitHub deposunun oluşturulması, erişim izinlerinin (GitHub girişi, ACR erişim anahtarı) onaylanması,
+- Kurulum sırasında çıkan engellerde (bölge kısıtlaması, VM boyutu, ACR Tasks yasağı, GitHub Actions kilidi) hangi çözümle ilerleneceğine karar verilmesi,
+- Kaynakların ne zaman açık tutulup ne zaman silineceğine karar verilmesi ve maliyetin takibi,
+- Üretilen kodun, Kubernetes manifestlerinin ve raporun incelenmesi, ölçüm sonuçlarının yorumlanması,
+- Konsol ekran görüntüleri ve kendi sesiyle anlatılan demo videosu.
+
+**Yapay zekâ yardımıyla hazırlananlar**
+- Uygulama kodu, Dockerfile, Kubernetes manifestleri, kurulum/silme betikleri, k6 senaryosu, ölçüm ve grafik betiklerinin ilk sürümleri,
+- Azure Cloud Shell'de kurulum komutlarının çalıştırılması ve hata ayıklama,
+- Bu README raporunun taslağı.
+
+Tüm kod ve rapor öğrenci tarafından okunmuş ve anlaşılmıştır; demo videosunda ve görüşmede kodun açıklaması öğrenci tarafından yapılmaktadır.
 
 ---
 
