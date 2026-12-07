@@ -345,11 +345,11 @@ Bu projede **Claude (Anthropic)** yapay zekâ asistanı bir yardımcı olarak ku
 - Konsol ekran görüntüleri ve kendi sesiyle anlatılan demo videosu.
 
 **Yapay zekâ yardımıyla hazırlananlar**
-- Uygulama kodu, Dockerfile, Kubernetes manifestleri, kurulum/silme betikleri, k6 senaryosu, ölçüm ve grafik betiklerinin ilk sürümleri,
+- Uygulama kodu, kurulum/silme betikleri, k6 senaryosu, ölçüm ve grafik betiklerinin ilk sürümleri,
 - Azure Cloud Shell'de kurulum komutlarının çalıştırılması ve hata ayıklama,
 - Bu README raporunun taslağı.
 
-Tüm kod ve rapor öğrenci tarafından okunmuş ve anlaşılmıştır; demo videosunda ve görüşmede kodun açıklaması öğrenci tarafından yapılmaktadır.
+Kubernetes manifestleri, Dockerfile,tüm kod ve rapor öğrenci tarafından okunmuş ve anlaşılmıştır; demo videosunda ve görüşmede kodun açıklaması öğrenci tarafından yapılmaktadır.
 
 ---
 
