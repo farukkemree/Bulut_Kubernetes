@@ -1,0 +1,2524 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/k6-autoscale.js
+        output: csv (results/k6.csv.gz)
+
+     scenarios: (100.00%) 1 scenario, 120 max VUs, 13m30s max duration (incl. graceful stop):
+              * default: Up to 120 looping VUs for 13m0s over 5 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+running (00m00.8s), 001/120 VUs, 1 complete and 0 interrupted iterations
+default   [   0% ] 001/120 VUs  00m00.8s/13m00.0s
+
+running (00m01.8s), 001/120 VUs, 2 complete and 0 interrupted iterations
+default   [   0% ] 001/120 VUs  00m01.8s/13m00.0s
+
+running (00m02.8s), 001/120 VUs, 4 complete and 0 interrupted iterations
+default   [   0% ] 001/120 VUs  00m02.8s/13m00.0s
+
+running (00m03.8s), 001/120 VUs, 5 complete and 0 interrupted iterations
+default   [   0% ] 001/120 VUs  00m03.8s/13m00.0s
+
+running (00m04.8s), 001/120 VUs, 7 complete and 0 interrupted iterations
+default   [   1% ] 001/120 VUs  00m04.8s/13m00.0s
+
+running (00m05.8s), 001/120 VUs, 8 complete and 0 interrupted iterations
+default   [   1% ] 001/120 VUs  00m05.8s/13m00.0s
+
+running (00m06.8s), 002/120 VUs, 10 complete and 0 interrupted iterations
+default   [   1% ] 002/120 VUs  00m06.8s/13m00.0s
+
+running (00m07.8s), 002/120 VUs, 12 complete and 0 interrupted iterations
+default   [   1% ] 002/120 VUs  00m07.8s/13m00.0s
+
+running (00m08.8s), 002/120 VUs, 16 complete and 0 interrupted iterations
+default   [   1% ] 002/120 VUs  00m08.8s/13m00.0s
+
+running (00m09.8s), 002/120 VUs, 18 complete and 0 interrupted iterations
+default   [   1% ] 002/120 VUs  00m09.8s/13m00.0s
+
+running (00m10.8s), 002/120 VUs, 22 complete and 0 interrupted iterations
+default   [   1% ] 002/120 VUs  00m10.8s/13m00.0s
+
+running (00m11.8s), 002/120 VUs, 25 complete and 0 interrupted iterations
+default   [   2% ] 002/120 VUs  00m11.8s/13m00.0s
+
+running (00m12.8s), 002/120 VUs, 28 complete and 0 interrupted iterations
+default   [   2% ] 002/120 VUs  00m12.8s/13m00.0s
+
+running (00m13.8s), 003/120 VUs, 31 complete and 0 interrupted iterations
+default   [   2% ] 003/120 VUs  00m13.8s/13m00.0s
+
+running (00m14.8s), 003/120 VUs, 36 complete and 0 interrupted iterations
+default   [   2% ] 003/120 VUs  00m14.8s/13m00.0s
+
+running (00m15.8s), 003/120 VUs, 40 complete and 0 interrupted iterations
+default   [   2% ] 003/120 VUs  00m15.8s/13m00.0s
+
+running (00m16.8s), 003/120 VUs, 43 complete and 0 interrupted iterations
+default   [   2% ] 003/120 VUs  00m16.8s/13m00.0s
+
+running (00m17.8s), 003/120 VUs, 49 complete and 0 interrupted iterations
+default   [   2% ] 003/120 VUs  00m17.8s/13m00.0s
+
+running (00m18.8s), 003/120 VUs, 52 complete and 0 interrupted iterations
+default   [   2% ] 003/120 VUs  00m18.8s/13m00.0s
+
+running (00m19.8s), 003/120 VUs, 57 complete and 0 interrupted iterations
+default   [   3% ] 003/120 VUs  00m19.8s/13m00.0s
+
+running (00m20.8s), 004/120 VUs, 62 complete and 0 interrupted iterations
+default   [   3% ] 004/120 VUs  00m20.8s/13m00.0s
+
+running (00m21.8s), 004/120 VUs, 67 complete and 0 interrupted iterations
+default   [   3% ] 004/120 VUs  00m21.8s/13m00.0s
+
+running (00m22.8s), 004/120 VUs, 73 complete and 0 interrupted iterations
+default   [   3% ] 004/120 VUs  00m22.8s/13m00.0s
+
+running (00m23.8s), 004/120 VUs, 78 complete and 0 interrupted iterations
+default   [   3% ] 004/120 VUs  00m23.8s/13m00.0s
+
+running (00m24.8s), 004/120 VUs, 84 complete and 0 interrupted iterations
+default   [   3% ] 004/120 VUs  00m24.8s/13m00.0s
+
+running (00m25.8s), 004/120 VUs, 90 complete and 0 interrupted iterations
+default   [   3% ] 004/120 VUs  00m25.8s/13m00.0s
+
+running (00m26.8s), 005/120 VUs, 96 complete and 0 interrupted iterations
+default   [   3% ] 005/120 VUs  00m26.8s/13m00.0s
+
+running (00m27.8s), 005/120 VUs, 102 complete and 0 interrupted iterations
+default   [   4% ] 005/120 VUs  00m27.8s/13m00.0s
+
+running (00m28.8s), 005/120 VUs, 108 complete and 0 interrupted iterations
+default   [   4% ] 005/120 VUs  00m28.8s/13m00.0s
+
+running (00m29.8s), 005/120 VUs, 115 complete and 0 interrupted iterations
+default   [   4% ] 005/120 VUs  00m29.8s/13m00.0s
+
+running (00m30.8s), 005/120 VUs, 122 complete and 0 interrupted iterations
+default   [   4% ] 005/120 VUs  00m30.8s/13m00.0s
+
+running (00m31.8s), 005/120 VUs, 128 complete and 0 interrupted iterations
+default   [   4% ] 005/120 VUs  00m31.8s/13m00.0s
+
+running (00m32.8s), 005/120 VUs, 136 complete and 0 interrupted iterations
+default   [   4% ] 005/120 VUs  00m32.8s/13m00.0s
+
+running (00m33.8s), 006/120 VUs, 143 complete and 0 interrupted iterations
+default   [   4% ] 006/120 VUs  00m33.8s/13m00.0s
+
+running (00m34.9s), 006/120 VUs, 149 complete and 0 interrupted iterations
+default   [   4% ] 006/120 VUs  00m34.9s/13m00.0s
+
+running (00m35.8s), 006/120 VUs, 153 complete and 0 interrupted iterations
+default   [   5% ] 006/120 VUs  00m35.8s/13m00.0s
+
+running (00m36.8s), 006/120 VUs, 160 complete and 0 interrupted iterations
+default   [   5% ] 006/120 VUs  00m36.8s/13m00.0s
+
+running (00m37.9s), 006/120 VUs, 168 complete and 0 interrupted iterations
+default   [   5% ] 006/120 VUs  00m37.9s/13m00.0s
+
+running (00m38.8s), 006/120 VUs, 175 complete and 0 interrupted iterations
+default   [   5% ] 006/120 VUs  00m38.8s/13m00.0s
+
+running (00m39.8s), 006/120 VUs, 182 complete and 0 interrupted iterations
+default   [   5% ] 006/120 VUs  00m39.8s/13m00.0s
+
+running (00m40.8s), 007/120 VUs, 186 complete and 0 interrupted iterations
+default   [   5% ] 007/120 VUs  00m40.8s/13m00.0s
+
+running (00m41.8s), 007/120 VUs, 193 complete and 0 interrupted iterations
+default   [   5% ] 007/120 VUs  00m41.8s/13m00.0s
+
+running (00m42.8s), 007/120 VUs, 200 complete and 0 interrupted iterations
+default   [   5% ] 007/120 VUs  00m42.8s/13m00.0s
+
+running (00m43.8s), 007/120 VUs, 208 complete and 0 interrupted iterations
+default   [   6% ] 007/120 VUs  00m43.8s/13m00.0s
+
+running (00m44.8s), 007/120 VUs, 214 complete and 0 interrupted iterations
+default   [   6% ] 007/120 VUs  00m44.8s/13m00.0s
+
+running (00m45.8s), 007/120 VUs, 221 complete and 0 interrupted iterations
+default   [   6% ] 007/120 VUs  00m45.8s/13m00.0s
+
+running (00m46.8s), 008/120 VUs, 227 complete and 0 interrupted iterations
+default   [   6% ] 008/120 VUs  00m46.8s/13m00.0s
+
+running (00m47.8s), 008/120 VUs, 236 complete and 0 interrupted iterations
+default   [   6% ] 008/120 VUs  00m47.8s/13m00.0s
+
+running (00m48.8s), 008/120 VUs, 244 complete and 0 interrupted iterations
+default   [   6% ] 008/120 VUs  00m48.8s/13m00.0s
+
+running (00m49.8s), 008/120 VUs, 251 complete and 0 interrupted iterations
+default   [   6% ] 008/120 VUs  00m49.8s/13m00.0s
+
+running (00m50.8s), 008/120 VUs, 260 complete and 0 interrupted iterations
+default   [   7% ] 008/120 VUs  00m50.8s/13m00.0s
+
+running (00m51.8s), 008/120 VUs, 270 complete and 0 interrupted iterations
+default   [   7% ] 008/120 VUs  00m51.8s/13m00.0s
+
+running (00m52.8s), 008/120 VUs, 276 complete and 0 interrupted iterations
+default   [   7% ] 008/120 VUs  00m52.8s/13m00.0s
+
+running (00m53.8s), 009/120 VUs, 285 complete and 0 interrupted iterations
+default   [   7% ] 009/120 VUs  00m53.8s/13m00.0s
+
+running (00m54.8s), 009/120 VUs, 292 complete and 0 interrupted iterations
+default   [   7% ] 009/120 VUs  00m54.8s/13m00.0s
+
+running (00m55.8s), 009/120 VUs, 299 complete and 0 interrupted iterations
+default   [   7% ] 009/120 VUs  00m55.8s/13m00.0s
+
+running (00m56.8s), 009/120 VUs, 306 complete and 0 interrupted iterations
+default   [   7% ] 009/120 VUs  00m56.8s/13m00.0s
+
+running (00m57.8s), 009/120 VUs, 316 complete and 0 interrupted iterations
+default   [   7% ] 009/120 VUs  00m57.8s/13m00.0s
+
+running (00m58.8s), 009/120 VUs, 322 complete and 0 interrupted iterations
+default   [   8% ] 009/120 VUs  00m58.8s/13m00.0s
+
+running (00m59.8s), 009/120 VUs, 326 complete and 0 interrupted iterations
+default   [   8% ] 009/120 VUs  00m59.8s/13m00.0s
+
+running (01m00.9s), 010/120 VUs, 335 complete and 0 interrupted iterations
+default   [   8% ] 010/120 VUs  01m00.9s/13m00.0s
+
+running (01m01.8s), 010/120 VUs, 341 complete and 0 interrupted iterations
+default   [   8% ] 010/120 VUs  01m01.8s/13m00.0s
+
+running (01m02.8s), 010/120 VUs, 350 complete and 0 interrupted iterations
+default   [   8% ] 010/120 VUs  01m02.8s/13m00.0s
+
+running (01m03.8s), 011/120 VUs, 355 complete and 0 interrupted iterations
+default   [   8% ] 011/120 VUs  01m03.8s/13m00.0s
+
+running (01m04.8s), 011/120 VUs, 365 complete and 0 interrupted iterations
+default   [   8% ] 011/120 VUs  01m04.8s/13m00.0s
+
+running (01m05.8s), 011/120 VUs, 371 complete and 0 interrupted iterations
+default   [   8% ] 011/120 VUs  01m05.8s/13m00.0s
+
+running (01m06.8s), 012/120 VUs, 376 complete and 0 interrupted iterations
+default   [   9% ] 012/120 VUs  01m06.8s/13m00.0s
+
+running (01m07.8s), 012/120 VUs, 387 complete and 0 interrupted iterations
+default   [   9% ] 012/120 VUs  01m07.8s/13m00.0s
+
+running (01m08.8s), 012/120 VUs, 393 complete and 0 interrupted iterations
+default   [   9% ] 012/120 VUs  01m08.8s/13m00.0s
+
+running (01m09.8s), 013/120 VUs, 401 complete and 0 interrupted iterations
+default   [   9% ] 013/120 VUs  01m09.8s/13m00.0s
+
+running (01m10.8s), 013/120 VUs, 408 complete and 0 interrupted iterations
+default   [   9% ] 013/120 VUs  01m10.8s/13m00.0s
+
+running (01m11.8s), 013/120 VUs, 417 complete and 0 interrupted iterations
+default   [   9% ] 013/120 VUs  01m11.8s/13m00.0s
+
+running (01m12.8s), 014/120 VUs, 422 complete and 0 interrupted iterations
+default   [   9% ] 014/120 VUs  01m12.8s/13m00.0s
+
+running (01m13.8s), 014/120 VUs, 430 complete and 0 interrupted iterations
+default   [   9% ] 014/120 VUs  01m13.8s/13m00.0s
+
+running (01m14.8s), 014/120 VUs, 436 complete and 0 interrupted iterations
+default   [  10% ] 014/120 VUs  01m14.8s/13m00.0s
+
+running (01m15.8s), 015/120 VUs, 444 complete and 0 interrupted iterations
+default   [  10% ] 015/120 VUs  01m15.8s/13m00.0s
+
+running (01m16.8s), 015/120 VUs, 447 complete and 0 interrupted iterations
+default   [  10% ] 015/120 VUs  01m16.8s/13m00.0s
+
+running (01m17.8s), 015/120 VUs, 460 complete and 0 interrupted iterations
+default   [  10% ] 015/120 VUs  01m17.8s/13m00.0s
+
+running (01m18.8s), 016/120 VUs, 464 complete and 0 interrupted iterations
+default   [  10% ] 016/120 VUs  01m18.8s/13m00.0s
+
+running (01m19.9s), 016/120 VUs, 474 complete and 0 interrupted iterations
+default   [  10% ] 016/120 VUs  01m19.9s/13m00.0s
+
+running (01m20.8s), 016/120 VUs, 480 complete and 0 interrupted iterations
+default   [  10% ] 016/120 VUs  01m20.8s/13m00.0s
+
+running (01m21.8s), 017/120 VUs, 483 complete and 0 interrupted iterations
+default   [  10% ] 017/120 VUs  01m21.8s/13m00.0s
+
+running (01m22.8s), 017/120 VUs, 493 complete and 0 interrupted iterations
+default   [  11% ] 017/120 VUs  01m22.8s/13m00.0s
+
+running (01m23.8s), 017/120 VUs, 501 complete and 0 interrupted iterations
+default   [  11% ] 017/120 VUs  01m23.8s/13m00.0s
+
+running (01m24.8s), 018/120 VUs, 506 complete and 0 interrupted iterations
+default   [  11% ] 018/120 VUs  01m24.8s/13m00.0s
+
+running (01m25.8s), 018/120 VUs, 513 complete and 0 interrupted iterations
+default   [  11% ] 018/120 VUs  01m25.8s/13m00.0s
+
+running (01m26.8s), 018/120 VUs, 522 complete and 0 interrupted iterations
+default   [  11% ] 018/120 VUs  01m26.8s/13m00.0s
+
+running (01m27.8s), 019/120 VUs, 530 complete and 0 interrupted iterations
+default   [  11% ] 019/120 VUs  01m27.8s/13m00.0s
+
+running (01m28.8s), 019/120 VUs, 535 complete and 0 interrupted iterations
+default   [  11% ] 019/120 VUs  01m28.8s/13m00.0s
+
+running (01m29.8s), 019/120 VUs, 541 complete and 0 interrupted iterations
+default   [  12% ] 019/120 VUs  01m29.8s/13m00.0s
+
+running (01m30.8s), 020/120 VUs, 548 complete and 0 interrupted iterations
+default   [  12% ] 020/120 VUs  01m30.8s/13m00.0s
+
+running (01m31.8s), 020/120 VUs, 556 complete and 0 interrupted iterations
+default   [  12% ] 020/120 VUs  01m31.8s/13m00.0s
+
+running (01m32.8s), 020/120 VUs, 561 complete and 0 interrupted iterations
+default   [  12% ] 020/120 VUs  01m32.8s/13m00.0s
+
+running (01m33.8s), 021/120 VUs, 568 complete and 0 interrupted iterations
+default   [  12% ] 021/120 VUs  01m33.8s/13m00.0s
+
+running (01m34.8s), 021/120 VUs, 577 complete and 0 interrupted iterations
+default   [  12% ] 021/120 VUs  01m34.8s/13m00.0s
+
+running (01m35.8s), 021/120 VUs, 583 complete and 0 interrupted iterations
+default   [  12% ] 021/120 VUs  01m35.8s/13m00.0s
+
+running (01m36.8s), 022/120 VUs, 588 complete and 0 interrupted iterations
+default   [  12% ] 022/120 VUs  01m36.8s/13m00.0s
+
+running (01m37.8s), 022/120 VUs, 599 complete and 0 interrupted iterations
+default   [  13% ] 022/120 VUs  01m37.8s/13m00.0s
+
+running (01m38.8s), 022/120 VUs, 607 complete and 0 interrupted iterations
+default   [  13% ] 022/120 VUs  01m38.8s/13m00.0s
+
+running (01m39.8s), 023/120 VUs, 610 complete and 0 interrupted iterations
+default   [  13% ] 023/120 VUs  01m39.8s/13m00.0s
+
+running (01m40.8s), 023/120 VUs, 613 complete and 0 interrupted iterations
+default   [  13% ] 023/120 VUs  01m40.8s/13m00.0s
+
+running (01m41.8s), 023/120 VUs, 629 complete and 0 interrupted iterations
+default   [  13% ] 023/120 VUs  01m41.8s/13m00.0s
+
+running (01m42.8s), 024/120 VUs, 634 complete and 0 interrupted iterations
+default   [  13% ] 024/120 VUs  01m42.8s/13m00.0s
+
+running (01m43.8s), 024/120 VUs, 637 complete and 0 interrupted iterations
+default   [  13% ] 024/120 VUs  01m43.8s/13m00.0s
+
+running (01m44.8s), 024/120 VUs, 641 complete and 0 interrupted iterations
+default   [  13% ] 024/120 VUs  01m44.8s/13m00.0s
+
+running (01m45.8s), 025/120 VUs, 661 complete and 0 interrupted iterations
+default   [  14% ] 025/120 VUs  01m45.8s/13m00.0s
+
+running (01m46.8s), 025/120 VUs, 661 complete and 0 interrupted iterations
+default   [  14% ] 025/120 VUs  01m46.8s/13m00.0s
+
+running (01m47.8s), 025/120 VUs, 662 complete and 0 interrupted iterations
+default   [  14% ] 025/120 VUs  01m47.8s/13m00.0s
+
+running (01m48.8s), 026/120 VUs, 667 complete and 0 interrupted iterations
+default   [  14% ] 026/120 VUs  01m48.8s/13m00.0s
+
+running (01m49.8s), 026/120 VUs, 680 complete and 0 interrupted iterations
+default   [  14% ] 026/120 VUs  01m49.8s/13m00.0s
+
+running (01m50.8s), 026/120 VUs, 687 complete and 0 interrupted iterations
+default   [  14% ] 026/120 VUs  01m50.8s/13m00.0s
+
+running (01m51.8s), 027/120 VUs, 693 complete and 0 interrupted iterations
+default   [  14% ] 027/120 VUs  01m51.8s/13m00.0s
+
+running (01m52.8s), 027/120 VUs, 696 complete and 0 interrupted iterations
+default   [  14% ] 027/120 VUs  01m52.8s/13m00.0s
+
+running (01m53.8s), 027/120 VUs, 707 complete and 0 interrupted iterations
+default   [  15% ] 027/120 VUs  01m53.8s/13m00.0s
+
+running (01m54.8s), 028/120 VUs, 718 complete and 0 interrupted iterations
+default   [  15% ] 028/120 VUs  01m54.8s/13m00.0s
+
+running (01m55.8s), 028/120 VUs, 723 complete and 0 interrupted iterations
+default   [  15% ] 028/120 VUs  01m55.8s/13m00.0s
+
+running (01m56.8s), 028/120 VUs, 728 complete and 0 interrupted iterations
+default   [  15% ] 028/120 VUs  01m56.8s/13m00.0s
+
+running (01m57.8s), 029/120 VUs, 735 complete and 0 interrupted iterations
+default   [  15% ] 029/120 VUs  01m57.8s/13m00.0s
+time="2026-12-07T08:30:00Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:30:00Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:30:00Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (01m58.8s), 029/120 VUs, 742 complete and 0 interrupted iterations
+default   [  15% ] 029/120 VUs  01m58.8s/13m00.0s
+
+running (01m59.8s), 029/120 VUs, 746 complete and 0 interrupted iterations
+default   [  15% ] 029/120 VUs  01m59.8s/13m00.0s
+time="2026-12-07T08:30:02Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:30:02Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:30:02Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:30:02Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:30:02Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (02m00.8s), 030/120 VUs, 755 complete and 0 interrupted iterations
+default   [  15% ] 030/120 VUs  02m00.8s/13m00.0s
+
+running (02m01.8s), 030/120 VUs, 762 complete and 0 interrupted iterations
+default   [  16% ] 030/120 VUs  02m01.8s/13m00.0s
+
+running (02m02.8s), 030/120 VUs, 765 complete and 0 interrupted iterations
+default   [  16% ] 030/120 VUs  02m02.8s/13m00.0s
+
+running (02m03.8s), 031/120 VUs, 766 complete and 0 interrupted iterations
+default   [  16% ] 031/120 VUs  02m03.8s/13m00.0s
+
+running (02m04.8s), 031/120 VUs, 768 complete and 0 interrupted iterations
+default   [  16% ] 031/120 VUs  02m04.8s/13m00.0s
+
+running (02m05.8s), 031/120 VUs, 777 complete and 0 interrupted iterations
+default   [  16% ] 031/120 VUs  02m05.8s/13m00.0s
+
+running (02m06.8s), 032/120 VUs, 780 complete and 0 interrupted iterations
+default   [  16% ] 032/120 VUs  02m06.8s/13m00.0s
+
+running (02m07.8s), 032/120 VUs, 787 complete and 0 interrupted iterations
+default   [  16% ] 032/120 VUs  02m07.8s/13m00.0s
+
+running (02m08.8s), 032/120 VUs, 793 complete and 0 interrupted iterations
+default   [  17% ] 032/120 VUs  02m08.8s/13m00.0s
+
+running (02m09.8s), 033/120 VUs, 796 complete and 0 interrupted iterations
+default   [  17% ] 033/120 VUs  02m09.8s/13m00.0s
+
+running (02m10.8s), 033/120 VUs, 798 complete and 0 interrupted iterations
+default   [  17% ] 033/120 VUs  02m10.8s/13m00.0s
+
+running (02m11.8s), 033/120 VUs, 800 complete and 0 interrupted iterations
+default   [  17% ] 033/120 VUs  02m11.8s/13m00.0s
+
+running (02m12.8s), 034/120 VUs, 802 complete and 0 interrupted iterations
+default   [  17% ] 034/120 VUs  02m12.8s/13m00.0s
+
+running (02m13.8s), 034/120 VUs, 819 complete and 0 interrupted iterations
+default   [  17% ] 034/120 VUs  02m13.8s/13m00.0s
+
+running (02m14.8s), 034/120 VUs, 824 complete and 0 interrupted iterations
+default   [  17% ] 034/120 VUs  02m14.8s/13m00.0s
+
+running (02m15.8s), 035/120 VUs, 828 complete and 0 interrupted iterations
+default   [  17% ] 035/120 VUs  02m15.8s/13m00.0s
+
+running (02m16.8s), 035/120 VUs, 841 complete and 0 interrupted iterations
+default   [  18% ] 035/120 VUs  02m16.8s/13m00.0s
+
+running (02m17.8s), 035/120 VUs, 845 complete and 0 interrupted iterations
+default   [  18% ] 035/120 VUs  02m17.8s/13m00.0s
+
+running (02m18.8s), 036/120 VUs, 849 complete and 0 interrupted iterations
+default   [  18% ] 036/120 VUs  02m18.8s/13m00.0s
+
+running (02m19.8s), 036/120 VUs, 859 complete and 0 interrupted iterations
+default   [  18% ] 036/120 VUs  02m19.8s/13m00.0s
+
+running (02m20.8s), 036/120 VUs, 865 complete and 0 interrupted iterations
+default   [  18% ] 036/120 VUs  02m20.8s/13m00.0s
+
+running (02m21.8s), 037/120 VUs, 872 complete and 0 interrupted iterations
+default   [  18% ] 037/120 VUs  02m21.8s/13m00.0s
+
+running (02m22.8s), 037/120 VUs, 876 complete and 0 interrupted iterations
+default   [  18% ] 037/120 VUs  02m22.8s/13m00.0s
+
+running (02m23.8s), 037/120 VUs, 888 complete and 0 interrupted iterations
+default   [  18% ] 037/120 VUs  02m23.8s/13m00.0s
+
+running (02m24.8s), 038/120 VUs, 903 complete and 0 interrupted iterations
+default   [  19% ] 038/120 VUs  02m24.8s/13m00.0s
+
+running (02m25.8s), 038/120 VUs, 906 complete and 0 interrupted iterations
+default   [  19% ] 038/120 VUs  02m25.8s/13m00.0s
+
+running (02m26.8s), 038/120 VUs, 909 complete and 0 interrupted iterations
+default   [  19% ] 038/120 VUs  02m26.8s/13m00.0s
+
+running (02m27.8s), 039/120 VUs, 923 complete and 0 interrupted iterations
+default   [  19% ] 039/120 VUs  02m27.8s/13m00.0s
+
+running (02m28.8s), 039/120 VUs, 926 complete and 0 interrupted iterations
+default   [  19% ] 039/120 VUs  02m28.8s/13m00.0s
+
+running (02m29.8s), 039/120 VUs, 934 complete and 0 interrupted iterations
+default   [  19% ] 039/120 VUs  02m29.8s/13m00.0s
+
+running (02m30.8s), 040/120 VUs, 945 complete and 0 interrupted iterations
+default   [  19% ] 040/120 VUs  02m30.8s/13m00.0s
+
+running (02m31.8s), 040/120 VUs, 959 complete and 0 interrupted iterations
+default   [  19% ] 040/120 VUs  02m31.8s/13m00.0s
+
+running (02m32.8s), 040/120 VUs, 964 complete and 0 interrupted iterations
+default   [  20% ] 040/120 VUs  02m32.8s/13m00.0s
+
+running (02m33.8s), 041/120 VUs, 976 complete and 0 interrupted iterations
+default   [  20% ] 041/120 VUs  02m33.8s/13m00.0s
+
+running (02m34.8s), 041/120 VUs, 976 complete and 0 interrupted iterations
+default   [  20% ] 041/120 VUs  02m34.8s/13m00.0s
+
+running (02m35.8s), 041/120 VUs, 984 complete and 0 interrupted iterations
+default   [  20% ] 041/120 VUs  02m35.8s/13m00.0s
+
+running (02m36.8s), 042/120 VUs, 987 complete and 0 interrupted iterations
+default   [  20% ] 042/120 VUs  02m36.8s/13m00.0s
+
+running (02m37.8s), 042/120 VUs, 988 complete and 0 interrupted iterations
+default   [  20% ] 042/120 VUs  02m37.8s/13m00.0s
+
+running (02m38.8s), 042/120 VUs, 988 complete and 0 interrupted iterations
+default   [  20% ] 042/120 VUs  02m38.8s/13m00.0s
+
+running (02m39.8s), 043/120 VUs, 988 complete and 0 interrupted iterations
+default   [  20% ] 043/120 VUs  02m39.8s/13m00.0s
+
+running (02m40.8s), 043/120 VUs, 1005 complete and 0 interrupted iterations
+default   [  21% ] 043/120 VUs  02m40.8s/13m00.0s
+
+running (02m41.8s), 043/120 VUs, 1005 complete and 0 interrupted iterations
+default   [  21% ] 043/120 VUs  02m41.8s/13m00.0s
+
+running (02m42.8s), 044/120 VUs, 1015 complete and 0 interrupted iterations
+default   [  21% ] 044/120 VUs  02m42.8s/13m00.0s
+
+running (02m43.8s), 044/120 VUs, 1019 complete and 0 interrupted iterations
+default   [  21% ] 044/120 VUs  02m43.8s/13m00.0s
+
+running (02m44.8s), 044/120 VUs, 1020 complete and 0 interrupted iterations
+default   [  21% ] 044/120 VUs  02m44.8s/13m00.0s
+
+running (02m45.8s), 045/120 VUs, 1024 complete and 0 interrupted iterations
+default   [  21% ] 045/120 VUs  02m45.8s/13m00.0s
+
+running (02m46.8s), 045/120 VUs, 1026 complete and 0 interrupted iterations
+default   [  21% ] 045/120 VUs  02m46.8s/13m00.0s
+
+running (02m47.8s), 045/120 VUs, 1029 complete and 0 interrupted iterations
+default   [  22% ] 045/120 VUs  02m47.8s/13m00.0s
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:60904->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:60894->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:33344->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:60872->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:30:50Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+
+running (02m48.8s), 046/120 VUs, 1033 complete and 0 interrupted iterations
+default   [  22% ] 046/120 VUs  02m48.8s/13m00.0s
+
+running (02m49.8s), 046/120 VUs, 1049 complete and 0 interrupted iterations
+default   [  22% ] 046/120 VUs  02m49.8s/13m00.0s
+
+running (02m50.8s), 046/120 VUs, 1050 complete and 0 interrupted iterations
+default   [  22% ] 046/120 VUs  02m50.8s/13m00.0s
+
+running (02m51.8s), 047/120 VUs, 1052 complete and 0 interrupted iterations
+default   [  22% ] 047/120 VUs  02m51.8s/13m00.0s
+
+running (02m52.8s), 047/120 VUs, 1052 complete and 0 interrupted iterations
+default   [  22% ] 047/120 VUs  02m52.8s/13m00.0s
+
+running (02m53.8s), 047/120 VUs, 1060 complete and 0 interrupted iterations
+default   [  22% ] 047/120 VUs  02m53.8s/13m00.0s
+
+running (02m54.8s), 048/120 VUs, 1064 complete and 0 interrupted iterations
+default   [  22% ] 048/120 VUs  02m54.8s/13m00.0s
+
+running (02m55.8s), 048/120 VUs, 1067 complete and 0 interrupted iterations
+default   [  23% ] 048/120 VUs  02m55.8s/13m00.0s
+
+running (02m56.8s), 048/120 VUs, 1069 complete and 0 interrupted iterations
+default   [  23% ] 048/120 VUs  02m56.8s/13m00.0s
+
+running (02m57.8s), 049/120 VUs, 1075 complete and 0 interrupted iterations
+default   [  23% ] 049/120 VUs  02m57.8s/13m00.0s
+
+running (02m58.8s), 049/120 VUs, 1077 complete and 0 interrupted iterations
+default   [  23% ] 049/120 VUs  02m58.8s/13m00.0s
+
+running (02m59.8s), 049/120 VUs, 1078 complete and 0 interrupted iterations
+default   [  23% ] 049/120 VUs  02m59.8s/13m00.0s
+
+running (03m00.8s), 050/120 VUs, 1078 complete and 0 interrupted iterations
+default   [  23% ] 050/120 VUs  03m00.8s/13m00.0s
+
+running (03m01.8s), 050/120 VUs, 1083 complete and 0 interrupted iterations
+default   [  23% ] 050/120 VUs  03m01.8s/13m00.0s
+
+running (03m02.8s), 051/120 VUs, 1093 complete and 0 interrupted iterations
+default   [  23% ] 051/120 VUs  03m02.8s/13m00.0s
+
+running (03m03.8s), 051/120 VUs, 1094 complete and 0 interrupted iterations
+default   [  24% ] 051/120 VUs  03m03.8s/13m00.0s
+
+running (03m04.8s), 051/120 VUs, 1096 complete and 0 interrupted iterations
+default   [  24% ] 051/120 VUs  03m04.8s/13m00.0s
+
+running (03m05.8s), 052/120 VUs, 1104 complete and 0 interrupted iterations
+default   [  24% ] 052/120 VUs  03m05.8s/13m00.0s
+
+running (03m06.8s), 052/120 VUs, 1108 complete and 0 interrupted iterations
+default   [  24% ] 052/120 VUs  03m06.8s/13m00.0s
+
+running (03m07.8s), 053/120 VUs, 1124 complete and 0 interrupted iterations
+default   [  24% ] 053/120 VUs  03m07.8s/13m00.0s
+
+running (03m08.8s), 053/120 VUs, 1127 complete and 0 interrupted iterations
+default   [  24% ] 053/120 VUs  03m08.8s/13m00.0s
+
+running (03m09.8s), 053/120 VUs, 1131 complete and 0 interrupted iterations
+default   [  24% ] 053/120 VUs  03m09.8s/13m00.0s
+
+running (03m10.8s), 054/120 VUs, 1135 complete and 0 interrupted iterations
+default   [  24% ] 054/120 VUs  03m10.8s/13m00.0s
+
+running (03m11.8s), 054/120 VUs, 1142 complete and 0 interrupted iterations
+default   [  25% ] 054/120 VUs  03m11.8s/13m00.0s
+
+running (03m12.8s), 054/120 VUs, 1149 complete and 0 interrupted iterations
+default   [  25% ] 054/120 VUs  03m12.8s/13m00.0s
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:37106->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:37082->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:56126->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:37176->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:37180->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:56110->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:31:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+
+running (03m13.8s), 055/120 VUs, 1158 complete and 0 interrupted iterations
+default   [  25% ] 055/120 VUs  03m13.8s/13m00.0s
+
+running (03m14.8s), 055/120 VUs, 1178 complete and 0 interrupted iterations
+default   [  25% ] 055/120 VUs  03m14.8s/13m00.0s
+
+running (03m15.8s), 056/120 VUs, 1181 complete and 0 interrupted iterations
+default   [  25% ] 056/120 VUs  03m15.8s/13m00.0s
+
+running (03m16.8s), 056/120 VUs, 1186 complete and 0 interrupted iterations
+default   [  25% ] 056/120 VUs  03m16.8s/13m00.0s
+
+running (03m17.8s), 056/120 VUs, 1189 complete and 0 interrupted iterations
+default   [  25% ] 056/120 VUs  03m17.8s/13m00.0s
+
+running (03m18.8s), 057/120 VUs, 1210 complete and 0 interrupted iterations
+default   [  25% ] 057/120 VUs  03m18.8s/13m00.0s
+
+running (03m19.8s), 057/120 VUs, 1234 complete and 0 interrupted iterations
+default   [  26% ] 057/120 VUs  03m19.8s/13m00.0s
+
+running (03m20.8s), 058/120 VUs, 1244 complete and 0 interrupted iterations
+default   [  26% ] 058/120 VUs  03m20.8s/13m00.0s
+
+running (03m21.8s), 058/120 VUs, 1249 complete and 0 interrupted iterations
+default   [  26% ] 058/120 VUs  03m21.8s/13m00.0s
+
+running (03m22.8s), 058/120 VUs, 1270 complete and 0 interrupted iterations
+default   [  26% ] 058/120 VUs  03m22.8s/13m00.0s
+
+running (03m23.8s), 059/120 VUs, 1277 complete and 0 interrupted iterations
+default   [  26% ] 059/120 VUs  03m23.8s/13m00.0s
+
+running (03m24.8s), 059/120 VUs, 1298 complete and 0 interrupted iterations
+default   [  26% ] 059/120 VUs  03m24.8s/13m00.0s
+
+running (03m25.8s), 060/120 VUs, 1304 complete and 0 interrupted iterations
+default   [  26% ] 060/120 VUs  03m25.8s/13m00.0s
+
+running (03m26.8s), 060/120 VUs, 1330 complete and 0 interrupted iterations
+default   [  27% ] 060/120 VUs  03m26.8s/13m00.0s
+
+running (03m27.8s), 060/120 VUs, 1343 complete and 0 interrupted iterations
+default   [  27% ] 060/120 VUs  03m27.8s/13m00.0s
+
+running (03m28.8s), 061/120 VUs, 1349 complete and 0 interrupted iterations
+default   [  27% ] 061/120 VUs  03m28.8s/13m00.0s
+
+running (03m29.8s), 061/120 VUs, 1352 complete and 0 interrupted iterations
+default   [  27% ] 061/120 VUs  03m29.8s/13m00.0s
+
+running (03m30.9s), 061/120 VUs, 1363 complete and 0 interrupted iterations
+default   [  27% ] 061/120 VUs  03m30.9s/13m00.0s
+
+running (03m31.8s), 062/120 VUs, 1387 complete and 0 interrupted iterations
+default   [  27% ] 062/120 VUs  03m31.8s/13m00.0s
+
+running (03m32.8s), 062/120 VUs, 1396 complete and 0 interrupted iterations
+default   [  27% ] 062/120 VUs  03m32.8s/13m00.0s
+
+running (03m33.8s), 063/120 VUs, 1408 complete and 0 interrupted iterations
+default   [  27% ] 063/120 VUs  03m33.8s/13m00.0s
+
+running (03m34.8s), 063/120 VUs, 1414 complete and 0 interrupted iterations
+default   [  28% ] 063/120 VUs  03m34.8s/13m00.0s
+
+running (03m35.8s), 063/120 VUs, 1431 complete and 0 interrupted iterations
+default   [  28% ] 063/120 VUs  03m35.8s/13m00.0s
+
+running (03m36.8s), 064/120 VUs, 1446 complete and 0 interrupted iterations
+default   [  28% ] 064/120 VUs  03m36.8s/13m00.0s
+
+running (03m37.8s), 064/120 VUs, 1458 complete and 0 interrupted iterations
+default   [  28% ] 064/120 VUs  03m37.8s/13m00.0s
+
+running (03m38.8s), 065/120 VUs, 1470 complete and 0 interrupted iterations
+default   [  28% ] 065/120 VUs  03m38.8s/13m00.0s
+
+running (03m39.8s), 065/120 VUs, 1478 complete and 0 interrupted iterations
+default   [  28% ] 065/120 VUs  03m39.8s/13m00.0s
+
+running (03m40.8s), 065/120 VUs, 1505 complete and 0 interrupted iterations
+default   [  28% ] 065/120 VUs  03m40.8s/13m00.0s
+
+running (03m41.8s), 066/120 VUs, 1517 complete and 0 interrupted iterations
+default   [  28% ] 066/120 VUs  03m41.8s/13m00.0s
+
+running (03m42.8s), 066/120 VUs, 1529 complete and 0 interrupted iterations
+default   [  29% ] 066/120 VUs  03m42.8s/13m00.0s
+
+running (03m43.8s), 067/120 VUs, 1547 complete and 0 interrupted iterations
+default   [  29% ] 067/120 VUs  03m43.8s/13m00.0s
+
+running (03m44.8s), 067/120 VUs, 1567 complete and 0 interrupted iterations
+default   [  29% ] 067/120 VUs  03m44.8s/13m00.0s
+
+running (03m45.8s), 067/120 VUs, 1580 complete and 0 interrupted iterations
+default   [  29% ] 067/120 VUs  03m45.8s/13m00.0s
+
+running (03m46.8s), 068/120 VUs, 1595 complete and 0 interrupted iterations
+default   [  29% ] 068/120 VUs  03m46.8s/13m00.0s
+
+running (03m47.8s), 068/120 VUs, 1606 complete and 0 interrupted iterations
+default   [  29% ] 068/120 VUs  03m47.8s/13m00.0s
+
+running (03m48.8s), 068/120 VUs, 1625 complete and 0 interrupted iterations
+default   [  29% ] 068/120 VUs  03m48.8s/13m00.0s
+
+running (03m49.8s), 069/120 VUs, 1643 complete and 0 interrupted iterations
+default   [  29% ] 069/120 VUs  03m49.8s/13m00.0s
+
+running (03m50.8s), 069/120 VUs, 1658 complete and 0 interrupted iterations
+default   [  30% ] 069/120 VUs  03m50.8s/13m00.0s
+
+running (03m51.8s), 070/120 VUs, 1678 complete and 0 interrupted iterations
+default   [  30% ] 070/120 VUs  03m51.8s/13m00.0s
+
+running (03m52.8s), 070/120 VUs, 1690 complete and 0 interrupted iterations
+default   [  30% ] 070/120 VUs  03m52.8s/13m00.0s
+
+running (03m53.8s), 070/120 VUs, 1706 complete and 0 interrupted iterations
+default   [  30% ] 070/120 VUs  03m53.8s/13m00.0s
+
+running (03m54.8s), 071/120 VUs, 1726 complete and 0 interrupted iterations
+default   [  30% ] 071/120 VUs  03m54.8s/13m00.0s
+
+running (03m55.8s), 071/120 VUs, 1742 complete and 0 interrupted iterations
+default   [  30% ] 071/120 VUs  03m55.8s/13m00.0s
+
+running (03m56.8s), 072/120 VUs, 1765 complete and 0 interrupted iterations
+default   [  30% ] 072/120 VUs  03m56.8s/13m00.0s
+
+running (03m57.8s), 072/120 VUs, 1780 complete and 0 interrupted iterations
+default   [  30% ] 072/120 VUs  03m57.8s/13m00.0s
+
+running (03m58.8s), 072/120 VUs, 1794 complete and 0 interrupted iterations
+default   [  31% ] 072/120 VUs  03m58.8s/13m00.0s
+
+running (03m59.8s), 073/120 VUs, 1804 complete and 0 interrupted iterations
+default   [  31% ] 073/120 VUs  03m59.8s/13m00.0s
+
+running (04m00.8s), 073/120 VUs, 1819 complete and 0 interrupted iterations
+default   [  31% ] 073/120 VUs  04m00.8s/13m00.0s
+
+running (04m01.8s), 074/120 VUs, 1844 complete and 0 interrupted iterations
+default   [  31% ] 074/120 VUs  04m01.8s/13m00.0s
+
+running (04m02.8s), 074/120 VUs, 1853 complete and 0 interrupted iterations
+default   [  31% ] 074/120 VUs  04m02.8s/13m00.0s
+
+running (04m03.8s), 074/120 VUs, 1863 complete and 0 interrupted iterations
+default   [  31% ] 074/120 VUs  04m03.8s/13m00.0s
+
+running (04m04.8s), 075/120 VUs, 1867 complete and 0 interrupted iterations
+default   [  31% ] 075/120 VUs  04m04.8s/13m00.0s
+
+running (04m05.8s), 075/120 VUs, 1883 complete and 0 interrupted iterations
+default   [  32% ] 075/120 VUs  04m05.8s/13m00.0s
+
+running (04m06.8s), 075/120 VUs, 1892 complete and 0 interrupted iterations
+default   [  32% ] 075/120 VUs  04m06.8s/13m00.0s
+
+running (04m07.8s), 076/120 VUs, 1907 complete and 0 interrupted iterations
+default   [  32% ] 076/120 VUs  04m07.8s/13m00.0s
+
+running (04m08.8s), 076/120 VUs, 1922 complete and 0 interrupted iterations
+default   [  32% ] 076/120 VUs  04m08.8s/13m00.0s
+
+running (04m09.8s), 077/120 VUs, 1936 complete and 0 interrupted iterations
+default   [  32% ] 077/120 VUs  04m09.8s/13m00.0s
+
+running (04m10.8s), 077/120 VUs, 1956 complete and 0 interrupted iterations
+default   [  32% ] 077/120 VUs  04m10.8s/13m00.0s
+
+running (04m11.8s), 077/120 VUs, 1974 complete and 0 interrupted iterations
+default   [  32% ] 077/120 VUs  04m11.8s/13m00.0s
+
+running (04m12.8s), 078/120 VUs, 1990 complete and 0 interrupted iterations
+default   [  32% ] 078/120 VUs  04m12.8s/13m00.0s
+
+running (04m13.8s), 078/120 VUs, 2004 complete and 0 interrupted iterations
+default   [  33% ] 078/120 VUs  04m13.8s/13m00.0s
+
+running (04m14.8s), 079/120 VUs, 2023 complete and 0 interrupted iterations
+default   [  33% ] 079/120 VUs  04m14.8s/13m00.0s
+
+running (04m15.8s), 079/120 VUs, 2042 complete and 0 interrupted iterations
+default   [  33% ] 079/120 VUs  04m15.8s/13m00.0s
+
+running (04m16.8s), 079/120 VUs, 2058 complete and 0 interrupted iterations
+default   [  33% ] 079/120 VUs  04m16.8s/13m00.0s
+
+running (04m17.8s), 080/120 VUs, 2069 complete and 0 interrupted iterations
+default   [  33% ] 080/120 VUs  04m17.8s/13m00.0s
+
+running (04m18.8s), 080/120 VUs, 2083 complete and 0 interrupted iterations
+default   [  33% ] 080/120 VUs  04m18.8s/13m00.0s
+
+running (04m19.8s), 081/120 VUs, 2103 complete and 0 interrupted iterations
+default   [  33% ] 081/120 VUs  04m19.8s/13m00.0s
+
+running (04m20.8s), 081/120 VUs, 2120 complete and 0 interrupted iterations
+default   [  33% ] 081/120 VUs  04m20.8s/13m00.0s
+
+running (04m21.8s), 081/120 VUs, 2134 complete and 0 interrupted iterations
+default   [  34% ] 081/120 VUs  04m21.8s/13m00.0s
+
+running (04m22.8s), 082/120 VUs, 2146 complete and 0 interrupted iterations
+default   [  34% ] 082/120 VUs  04m22.8s/13m00.0s
+
+running (04m23.8s), 082/120 VUs, 2178 complete and 0 interrupted iterations
+default   [  34% ] 082/120 VUs  04m23.8s/13m00.0s
+
+running (04m24.8s), 082/120 VUs, 2195 complete and 0 interrupted iterations
+default   [  34% ] 082/120 VUs  04m24.8s/13m00.0s
+
+running (04m25.8s), 083/120 VUs, 2206 complete and 0 interrupted iterations
+default   [  34% ] 083/120 VUs  04m25.8s/13m00.0s
+
+running (04m26.8s), 083/120 VUs, 2226 complete and 0 interrupted iterations
+default   [  34% ] 083/120 VUs  04m26.8s/13m00.0s
+
+running (04m27.8s), 084/120 VUs, 2242 complete and 0 interrupted iterations
+default   [  34% ] 084/120 VUs  04m27.8s/13m00.0s
+
+running (04m28.8s), 084/120 VUs, 2255 complete and 0 interrupted iterations
+default   [  34% ] 084/120 VUs  04m28.8s/13m00.0s
+
+running (04m29.8s), 084/120 VUs, 2268 complete and 0 interrupted iterations
+default   [  35% ] 084/120 VUs  04m29.8s/13m00.0s
+
+running (04m30.8s), 085/120 VUs, 2287 complete and 0 interrupted iterations
+default   [  35% ] 085/120 VUs  04m30.8s/13m00.0s
+
+running (04m31.8s), 085/120 VUs, 2302 complete and 0 interrupted iterations
+default   [  35% ] 085/120 VUs  04m31.8s/13m00.0s
+
+running (04m32.8s), 086/120 VUs, 2318 complete and 0 interrupted iterations
+default   [  35% ] 086/120 VUs  04m32.8s/13m00.0s
+
+running (04m33.8s), 086/120 VUs, 2338 complete and 0 interrupted iterations
+default   [  35% ] 086/120 VUs  04m33.8s/13m00.0s
+
+running (04m34.8s), 086/120 VUs, 2367 complete and 0 interrupted iterations
+default   [  35% ] 086/120 VUs  04m34.8s/13m00.0s
+
+running (04m35.8s), 087/120 VUs, 2379 complete and 0 interrupted iterations
+default   [  35% ] 087/120 VUs  04m35.8s/13m00.0s
+
+running (04m36.8s), 087/120 VUs, 2389 complete and 0 interrupted iterations
+default   [  35% ] 087/120 VUs  04m36.8s/13m00.0s
+
+running (04m37.8s), 088/120 VUs, 2409 complete and 0 interrupted iterations
+default   [  36% ] 088/120 VUs  04m37.8s/13m00.0s
+
+running (04m38.8s), 088/120 VUs, 2430 complete and 0 interrupted iterations
+default   [  36% ] 088/120 VUs  04m38.8s/13m00.0s
+
+running (04m39.8s), 088/120 VUs, 2446 complete and 0 interrupted iterations
+default   [  36% ] 088/120 VUs  04m39.8s/13m00.0s
+
+running (04m40.8s), 089/120 VUs, 2461 complete and 0 interrupted iterations
+default   [  36% ] 089/120 VUs  04m40.8s/13m00.0s
+
+running (04m41.8s), 089/120 VUs, 2487 complete and 0 interrupted iterations
+default   [  36% ] 089/120 VUs  04m41.8s/13m00.0s
+
+running (04m42.8s), 089/120 VUs, 2501 complete and 0 interrupted iterations
+default   [  36% ] 089/120 VUs  04m42.8s/13m00.0s
+
+running (04m43.8s), 090/120 VUs, 2522 complete and 0 interrupted iterations
+default   [  36% ] 090/120 VUs  04m43.8s/13m00.0s
+
+running (04m44.8s), 090/120 VUs, 2542 complete and 0 interrupted iterations
+default   [  37% ] 090/120 VUs  04m44.8s/13m00.0s
+
+running (04m45.8s), 091/120 VUs, 2547 complete and 0 interrupted iterations
+default   [  37% ] 091/120 VUs  04m45.8s/13m00.0s
+
+running (04m46.8s), 091/120 VUs, 2568 complete and 0 interrupted iterations
+default   [  37% ] 091/120 VUs  04m46.8s/13m00.0s
+
+running (04m47.8s), 091/120 VUs, 2582 complete and 0 interrupted iterations
+default   [  37% ] 091/120 VUs  04m47.8s/13m00.0s
+
+running (04m48.8s), 092/120 VUs, 2600 complete and 0 interrupted iterations
+default   [  37% ] 092/120 VUs  04m48.8s/13m00.0s
+
+running (04m49.8s), 092/120 VUs, 2618 complete and 0 interrupted iterations
+default   [  37% ] 092/120 VUs  04m49.8s/13m00.0s
+time="2026-12-07T08:32:51Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:32:52Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:32:52Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:32:52Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (04m50.8s), 093/120 VUs, 2651 complete and 0 interrupted iterations
+default   [  37% ] 093/120 VUs  04m50.8s/13m00.0s
+time="2026-12-07T08:32:53Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:32:53Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:32:53Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (04m51.8s), 093/120 VUs, 2675 complete and 0 interrupted iterations
+default   [  37% ] 093/120 VUs  04m51.8s/13m00.0s
+time="2026-12-07T08:32:53Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:32:54Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (04m52.8s), 093/120 VUs, 2688 complete and 0 interrupted iterations
+default   [  38% ] 093/120 VUs  04m52.8s/13m00.0s
+
+running (04m53.8s), 094/120 VUs, 2703 complete and 0 interrupted iterations
+default   [  38% ] 094/120 VUs  04m53.8s/13m00.0s
+
+running (04m54.8s), 094/120 VUs, 2710 complete and 0 interrupted iterations
+default   [  38% ] 094/120 VUs  04m54.8s/13m00.0s
+
+running (04m55.8s), 095/120 VUs, 2720 complete and 0 interrupted iterations
+default   [  38% ] 095/120 VUs  04m55.8s/13m00.0s
+
+running (04m56.8s), 095/120 VUs, 2753 complete and 0 interrupted iterations
+default   [  38% ] 095/120 VUs  04m56.8s/13m00.0s
+
+running (04m57.8s), 095/120 VUs, 2764 complete and 0 interrupted iterations
+default   [  38% ] 095/120 VUs  04m57.8s/13m00.0s
+
+running (04m58.8s), 096/120 VUs, 2774 complete and 0 interrupted iterations
+default   [  38% ] 096/120 VUs  04m58.8s/13m00.0s
+
+running (04m59.8s), 096/120 VUs, 2791 complete and 0 interrupted iterations
+default   [  38% ] 096/120 VUs  04m59.8s/13m00.0s
+
+running (05m00.8s), 096/120 VUs, 2813 complete and 0 interrupted iterations
+default   [  39% ] 096/120 VUs  05m00.8s/13m00.0s
+
+running (05m01.8s), 097/120 VUs, 2838 complete and 0 interrupted iterations
+default   [  39% ] 097/120 VUs  05m01.8s/13m00.0s
+
+running (05m02.8s), 097/120 VUs, 2847 complete and 0 interrupted iterations
+default   [  39% ] 097/120 VUs  05m02.8s/13m00.0s
+
+running (05m03.8s), 098/120 VUs, 2859 complete and 0 interrupted iterations
+default   [  39% ] 098/120 VUs  05m03.8s/13m00.0s
+
+running (05m04.8s), 098/120 VUs, 2878 complete and 0 interrupted iterations
+default   [  39% ] 098/120 VUs  05m04.8s/13m00.0s
+
+running (05m05.8s), 098/120 VUs, 2908 complete and 0 interrupted iterations
+default   [  39% ] 098/120 VUs  05m05.8s/13m00.0s
+
+running (05m06.8s), 099/120 VUs, 2924 complete and 0 interrupted iterations
+default   [  39% ] 099/120 VUs  05m06.8s/13m00.0s
+
+running (05m07.8s), 099/120 VUs, 2927 complete and 0 interrupted iterations
+default   [  39% ] 099/120 VUs  05m07.8s/13m00.0s
+
+running (05m08.8s), 100/120 VUs, 2960 complete and 0 interrupted iterations
+default   [  40% ] 100/120 VUs  05m08.8s/13m00.0s
+
+running (05m09.8s), 100/120 VUs, 2967 complete and 0 interrupted iterations
+default   [  40% ] 100/120 VUs  05m09.8s/13m00.0s
+
+running (05m10.8s), 100/120 VUs, 2979 complete and 0 interrupted iterations
+default   [  40% ] 100/120 VUs  05m10.8s/13m00.0s
+
+running (05m11.8s), 101/120 VUs, 2998 complete and 0 interrupted iterations
+default   [  40% ] 101/120 VUs  05m11.8s/13m00.0s
+
+running (05m12.8s), 101/120 VUs, 3015 complete and 0 interrupted iterations
+default   [  40% ] 101/120 VUs  05m12.8s/13m00.0s
+
+running (05m13.8s), 102/120 VUs, 3027 complete and 0 interrupted iterations
+default   [  40% ] 102/120 VUs  05m13.8s/13m00.0s
+
+running (05m14.8s), 102/120 VUs, 3041 complete and 0 interrupted iterations
+default   [  40% ] 102/120 VUs  05m14.8s/13m00.0s
+
+running (05m15.8s), 102/120 VUs, 3049 complete and 0 interrupted iterations
+default   [  40% ] 102/120 VUs  05m15.8s/13m00.0s
+
+running (05m16.8s), 103/120 VUs, 3062 complete and 0 interrupted iterations
+default   [  41% ] 103/120 VUs  05m16.8s/13m00.0s
+
+running (05m17.8s), 103/120 VUs, 3068 complete and 0 interrupted iterations
+default   [  41% ] 103/120 VUs  05m17.8s/13m00.0s
+
+running (05m18.8s), 103/120 VUs, 3096 complete and 0 interrupted iterations
+default   [  41% ] 103/120 VUs  05m18.8s/13m00.0s
+
+running (05m19.8s), 104/120 VUs, 3113 complete and 0 interrupted iterations
+default   [  41% ] 104/120 VUs  05m19.8s/13m00.0s
+time="2026-12-07T08:33:22Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:33:22Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (05m20.8s), 104/120 VUs, 3129 complete and 0 interrupted iterations
+default   [  41% ] 104/120 VUs  05m20.8s/13m00.0s
+time="2026-12-07T08:33:23Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (05m21.8s), 105/120 VUs, 3140 complete and 0 interrupted iterations
+default   [  41% ] 105/120 VUs  05m21.8s/13m00.0s
+
+running (05m22.8s), 105/120 VUs, 3153 complete and 0 interrupted iterations
+default   [  41% ] 105/120 VUs  05m22.8s/13m00.0s
+time="2026-12-07T08:33:25Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:33:25Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (05m23.8s), 105/120 VUs, 3174 complete and 0 interrupted iterations
+default   [  42% ] 105/120 VUs  05m23.8s/13m00.0s
+time="2026-12-07T08:33:25Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:33:25Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (05m24.8s), 106/120 VUs, 3200 complete and 0 interrupted iterations
+default   [  42% ] 106/120 VUs  05m24.8s/13m00.0s
+
+running (05m25.8s), 106/120 VUs, 3217 complete and 0 interrupted iterations
+default   [  42% ] 106/120 VUs  05m25.8s/13m00.0s
+
+running (05m26.8s), 107/120 VUs, 3230 complete and 0 interrupted iterations
+default   [  42% ] 107/120 VUs  05m26.8s/13m00.0s
+
+running (05m27.8s), 107/120 VUs, 3246 complete and 0 interrupted iterations
+default   [  42% ] 107/120 VUs  05m27.8s/13m00.0s
+
+running (05m28.8s), 107/120 VUs, 3251 complete and 0 interrupted iterations
+default   [  42% ] 107/120 VUs  05m28.8s/13m00.0s
+
+running (05m29.8s), 108/120 VUs, 3259 complete and 0 interrupted iterations
+default   [  42% ] 108/120 VUs  05m29.8s/13m00.0s
+
+running (05m30.8s), 108/120 VUs, 3275 complete and 0 interrupted iterations
+default   [  42% ] 108/120 VUs  05m30.8s/13m00.0s
+
+running (05m31.8s), 109/120 VUs, 3308 complete and 0 interrupted iterations
+default   [  43% ] 109/120 VUs  05m31.8s/13m00.0s
+
+running (05m32.8s), 109/120 VUs, 3325 complete and 0 interrupted iterations
+default   [  43% ] 109/120 VUs  05m32.8s/13m00.0s
+
+running (05m33.8s), 109/120 VUs, 3338 complete and 0 interrupted iterations
+default   [  43% ] 109/120 VUs  05m33.8s/13m00.0s
+
+running (05m34.8s), 110/120 VUs, 3358 complete and 0 interrupted iterations
+default   [  43% ] 110/120 VUs  05m34.8s/13m00.0s
+
+running (05m35.8s), 110/120 VUs, 3364 complete and 0 interrupted iterations
+default   [  43% ] 110/120 VUs  05m35.8s/13m00.0s
+
+running (05m36.8s), 110/120 VUs, 3377 complete and 0 interrupted iterations
+default   [  43% ] 110/120 VUs  05m36.8s/13m00.0s
+
+running (05m37.8s), 111/120 VUs, 3395 complete and 0 interrupted iterations
+default   [  43% ] 111/120 VUs  05m37.8s/13m00.0s
+
+running (05m38.8s), 111/120 VUs, 3406 complete and 0 interrupted iterations
+default   [  43% ] 111/120 VUs  05m38.8s/13m00.0s
+
+running (05m39.8s), 112/120 VUs, 3413 complete and 0 interrupted iterations
+default   [  44% ] 112/120 VUs  05m39.8s/13m00.0s
+
+running (05m40.8s), 112/120 VUs, 3419 complete and 0 interrupted iterations
+default   [  44% ] 112/120 VUs  05m40.8s/13m00.0s
+
+running (05m41.8s), 112/120 VUs, 3426 complete and 0 interrupted iterations
+default   [  44% ] 112/120 VUs  05m41.8s/13m00.0s
+
+running (05m42.8s), 113/120 VUs, 3442 complete and 0 interrupted iterations
+default   [  44% ] 113/120 VUs  05m42.8s/13m00.0s
+
+running (05m43.8s), 113/120 VUs, 3454 complete and 0 interrupted iterations
+default   [  44% ] 113/120 VUs  05m43.8s/13m00.0s
+
+running (05m44.8s), 114/120 VUs, 3464 complete and 0 interrupted iterations
+default   [  44% ] 114/120 VUs  05m44.8s/13m00.0s
+
+running (05m45.8s), 114/120 VUs, 3473 complete and 0 interrupted iterations
+default   [  44% ] 114/120 VUs  05m45.8s/13m00.0s
+
+running (05m46.8s), 114/120 VUs, 3490 complete and 0 interrupted iterations
+default   [  44% ] 114/120 VUs  05m46.8s/13m00.0s
+
+running (05m47.8s), 115/120 VUs, 3500 complete and 0 interrupted iterations
+default   [  45% ] 115/120 VUs  05m47.8s/13m00.0s
+
+running (05m48.8s), 115/120 VUs, 3513 complete and 0 interrupted iterations
+default   [  45% ] 115/120 VUs  05m48.8s/13m00.0s
+
+running (05m49.8s), 116/120 VUs, 3528 complete and 0 interrupted iterations
+default   [  45% ] 116/120 VUs  05m49.8s/13m00.0s
+
+running (05m50.8s), 116/120 VUs, 3550 complete and 0 interrupted iterations
+default   [  45% ] 116/120 VUs  05m50.8s/13m00.0s
+
+running (05m51.8s), 116/120 VUs, 3574 complete and 0 interrupted iterations
+default   [  45% ] 116/120 VUs  05m51.8s/13m00.0s
+
+running (05m52.8s), 117/120 VUs, 3592 complete and 0 interrupted iterations
+default   [  45% ] 117/120 VUs  05m52.8s/13m00.0s
+
+running (05m53.8s), 117/120 VUs, 3602 complete and 0 interrupted iterations
+default   [  45% ] 117/120 VUs  05m53.8s/13m00.0s
+
+running (05m54.8s), 117/120 VUs, 3610 complete and 0 interrupted iterations
+default   [  45% ] 117/120 VUs  05m54.8s/13m00.0s
+
+running (05m55.8s), 118/120 VUs, 3640 complete and 0 interrupted iterations
+default   [  46% ] 118/120 VUs  05m55.8s/13m00.0s
+
+running (05m56.8s), 118/120 VUs, 3651 complete and 0 interrupted iterations
+default   [  46% ] 118/120 VUs  05m56.8s/13m00.0s
+
+running (05m57.8s), 119/120 VUs, 3667 complete and 0 interrupted iterations
+default   [  46% ] 119/120 VUs  05m57.8s/13m00.0s
+
+running (05m58.8s), 119/120 VUs, 3684 complete and 0 interrupted iterations
+default   [  46% ] 119/120 VUs  05m58.8s/13m00.0s
+
+running (05m59.8s), 119/120 VUs, 3690 complete and 0 interrupted iterations
+default   [  46% ] 119/120 VUs  05m59.8s/13m00.0s
+
+running (06m00.8s), 120/120 VUs, 3693 complete and 0 interrupted iterations
+default   [  46% ] 120/120 VUs  06m00.8s/13m00.0s
+
+running (06m01.8s), 120/120 VUs, 3712 complete and 0 interrupted iterations
+default   [  46% ] 120/120 VUs  06m01.8s/13m00.0s
+
+running (06m02.8s), 120/120 VUs, 3726 complete and 0 interrupted iterations
+default   [  47% ] 120/120 VUs  06m02.8s/13m00.0s
+
+running (06m03.8s), 120/120 VUs, 3750 complete and 0 interrupted iterations
+default   [  47% ] 120/120 VUs  06m03.8s/13m00.0s
+
+running (06m04.8s), 120/120 VUs, 3775 complete and 0 interrupted iterations
+default   [  47% ] 120/120 VUs  06m04.8s/13m00.0s
+
+running (06m05.8s), 120/120 VUs, 3793 complete and 0 interrupted iterations
+default   [  47% ] 120/120 VUs  06m05.8s/13m00.0s
+
+running (06m06.8s), 120/120 VUs, 3807 complete and 0 interrupted iterations
+default   [  47% ] 120/120 VUs  06m06.8s/13m00.0s
+
+running (06m07.8s), 120/120 VUs, 3824 complete and 0 interrupted iterations
+default   [  47% ] 120/120 VUs  06m07.8s/13m00.0s
+
+running (06m08.8s), 120/120 VUs, 3835 complete and 0 interrupted iterations
+default   [  47% ] 120/120 VUs  06m08.8s/13m00.0s
+
+running (06m09.8s), 120/120 VUs, 3846 complete and 0 interrupted iterations
+default   [  47% ] 120/120 VUs  06m09.8s/13m00.0s
+
+running (06m10.8s), 120/120 VUs, 3868 complete and 0 interrupted iterations
+default   [  48% ] 120/120 VUs  06m10.8s/13m00.0s
+
+running (06m11.8s), 120/120 VUs, 3885 complete and 0 interrupted iterations
+default   [  48% ] 120/120 VUs  06m11.8s/13m00.0s
+
+running (06m12.8s), 120/120 VUs, 3889 complete and 0 interrupted iterations
+default   [  48% ] 120/120 VUs  06m12.8s/13m00.0s
+
+running (06m13.8s), 120/120 VUs, 3906 complete and 0 interrupted iterations
+default   [  48% ] 120/120 VUs  06m13.8s/13m00.0s
+
+running (06m14.8s), 120/120 VUs, 3922 complete and 0 interrupted iterations
+default   [  48% ] 120/120 VUs  06m14.8s/13m00.0s
+
+running (06m15.8s), 120/120 VUs, 3943 complete and 0 interrupted iterations
+default   [  48% ] 120/120 VUs  06m15.8s/13m00.0s
+
+running (06m16.8s), 120/120 VUs, 3955 complete and 0 interrupted iterations
+default   [  48% ] 120/120 VUs  06m16.8s/13m00.0s
+
+running (06m17.8s), 120/120 VUs, 3976 complete and 0 interrupted iterations
+default   [  48% ] 120/120 VUs  06m17.8s/13m00.0s
+
+running (06m18.8s), 120/120 VUs, 3979 complete and 0 interrupted iterations
+default   [  49% ] 120/120 VUs  06m18.8s/13m00.0s
+
+running (06m19.8s), 120/120 VUs, 3993 complete and 0 interrupted iterations
+default   [  49% ] 120/120 VUs  06m19.8s/13m00.0s
+
+running (06m20.8s), 120/120 VUs, 4005 complete and 0 interrupted iterations
+default   [  49% ] 120/120 VUs  06m20.8s/13m00.0s
+
+running (06m21.8s), 120/120 VUs, 4026 complete and 0 interrupted iterations
+default   [  49% ] 120/120 VUs  06m21.8s/13m00.0s
+
+running (06m22.8s), 120/120 VUs, 4040 complete and 0 interrupted iterations
+default   [  49% ] 120/120 VUs  06m22.8s/13m00.0s
+
+running (06m23.8s), 120/120 VUs, 4069 complete and 0 interrupted iterations
+default   [  49% ] 120/120 VUs  06m23.8s/13m00.0s
+
+running (06m24.8s), 120/120 VUs, 4090 complete and 0 interrupted iterations
+default   [  49% ] 120/120 VUs  06m24.8s/13m00.0s
+
+running (06m25.8s), 120/120 VUs, 4127 complete and 0 interrupted iterations
+default   [  49% ] 120/120 VUs  06m25.8s/13m00.0s
+time="2026-12-07T08:34:27Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+
+running (06m26.8s), 120/120 VUs, 4147 complete and 0 interrupted iterations
+default   [  50% ] 120/120 VUs  06m26.8s/13m00.0s
+
+running (06m27.8s), 120/120 VUs, 4155 complete and 0 interrupted iterations
+default   [  50% ] 120/120 VUs  06m27.8s/13m00.0s
+time="2026-12-07T08:34:30Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:53906->68.221.245.116:80: read: connection reset by peer"
+
+running (06m28.8s), 120/120 VUs, 4165 complete and 0 interrupted iterations
+default   [  50% ] 120/120 VUs  06m28.8s/13m00.0s
+time="2026-12-07T08:34:31Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:53702->68.221.245.116:80: read: connection reset by peer"
+
+running (06m29.8s), 120/120 VUs, 4207 complete and 0 interrupted iterations
+default   [  50% ] 120/120 VUs  06m29.8s/13m00.0s
+
+running (06m30.8s), 120/120 VUs, 4219 complete and 0 interrupted iterations
+default   [  50% ] 120/120 VUs  06m30.8s/13m00.0s
+
+running (06m31.8s), 120/120 VUs, 4238 complete and 0 interrupted iterations
+default   [  50% ] 120/120 VUs  06m31.8s/13m00.0s
+
+running (06m32.8s), 120/120 VUs, 4260 complete and 0 interrupted iterations
+default   [  50% ] 120/120 VUs  06m32.8s/13m00.0s
+
+running (06m33.8s), 120/120 VUs, 4279 complete and 0 interrupted iterations
+default   [  50% ] 120/120 VUs  06m33.8s/13m00.0s
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:49374->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:49350->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": EOF"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:49388->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (06m34.8s), 120/120 VUs, 4319 complete and 0 interrupted iterations
+default   [  51% ] 120/120 VUs  06m34.8s/13m00.0s
+time="2026-12-07T08:34:36Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (06m35.8s), 120/120 VUs, 4344 complete and 0 interrupted iterations
+default   [  51% ] 120/120 VUs  06m35.8s/13m00.0s
+
+running (06m36.8s), 120/120 VUs, 4350 complete and 0 interrupted iterations
+default   [  51% ] 120/120 VUs  06m36.8s/13m00.0s
+
+running (06m37.8s), 120/120 VUs, 4367 complete and 0 interrupted iterations
+default   [  51% ] 120/120 VUs  06m37.8s/13m00.0s
+
+running (06m38.8s), 120/120 VUs, 4372 complete and 0 interrupted iterations
+default   [  51% ] 120/120 VUs  06m38.8s/13m00.0s
+
+running (06m39.8s), 120/120 VUs, 4393 complete and 0 interrupted iterations
+default   [  51% ] 120/120 VUs  06m39.8s/13m00.0s
+
+running (06m40.8s), 120/120 VUs, 4402 complete and 0 interrupted iterations
+default   [  51% ] 120/120 VUs  06m40.8s/13m00.0s
+
+running (06m41.8s), 120/120 VUs, 4430 complete and 0 interrupted iterations
+default   [  52% ] 120/120 VUs  06m41.8s/13m00.0s
+
+running (06m42.8s), 120/120 VUs, 4456 complete and 0 interrupted iterations
+default   [  52% ] 120/120 VUs  06m42.8s/13m00.0s
+
+running (06m43.8s), 120/120 VUs, 4467 complete and 0 interrupted iterations
+default   [  52% ] 120/120 VUs  06m43.8s/13m00.0s
+
+running (06m44.8s), 120/120 VUs, 4482 complete and 0 interrupted iterations
+default   [  52% ] 120/120 VUs  06m44.8s/13m00.0s
+
+running (06m45.8s), 120/120 VUs, 4498 complete and 0 interrupted iterations
+default   [  52% ] 120/120 VUs  06m45.8s/13m00.0s
+
+running (06m46.8s), 120/120 VUs, 4526 complete and 0 interrupted iterations
+default   [  52% ] 120/120 VUs  06m46.8s/13m00.0s
+
+running (06m47.8s), 120/120 VUs, 4559 complete and 0 interrupted iterations
+default   [  52% ] 120/120 VUs  06m47.8s/13m00.0s
+
+running (06m48.8s), 120/120 VUs, 4579 complete and 0 interrupted iterations
+default   [  52% ] 120/120 VUs  06m48.8s/13m00.0s
+
+running (06m49.8s), 120/120 VUs, 4600 complete and 0 interrupted iterations
+default   [  53% ] 120/120 VUs  06m49.8s/13m00.0s
+
+running (06m50.8s), 120/120 VUs, 4615 complete and 0 interrupted iterations
+default   [  53% ] 120/120 VUs  06m50.8s/13m00.0s
+
+running (06m51.8s), 120/120 VUs, 4642 complete and 0 interrupted iterations
+default   [  53% ] 120/120 VUs  06m51.8s/13m00.0s
+
+running (06m52.8s), 120/120 VUs, 4653 complete and 0 interrupted iterations
+default   [  53% ] 120/120 VUs  06m52.8s/13m00.0s
+
+running (06m53.8s), 120/120 VUs, 4667 complete and 0 interrupted iterations
+default   [  53% ] 120/120 VUs  06m53.8s/13m00.0s
+
+running (06m54.8s), 120/120 VUs, 4687 complete and 0 interrupted iterations
+default   [  53% ] 120/120 VUs  06m54.8s/13m00.0s
+
+running (06m55.8s), 120/120 VUs, 4715 complete and 0 interrupted iterations
+default   [  53% ] 120/120 VUs  06m55.8s/13m00.0s
+
+running (06m56.8s), 120/120 VUs, 4739 complete and 0 interrupted iterations
+default   [  53% ] 120/120 VUs  06m56.8s/13m00.0s
+
+running (06m57.8s), 120/120 VUs, 4758 complete and 0 interrupted iterations
+default   [  54% ] 120/120 VUs  06m57.8s/13m00.0s
+time="2026-12-07T08:35:00Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (06m58.8s), 120/120 VUs, 4770 complete and 0 interrupted iterations
+default   [  54% ] 120/120 VUs  06m58.8s/13m00.0s
+time="2026-12-07T08:35:01Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:35:01Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (06m59.8s), 120/120 VUs, 4798 complete and 0 interrupted iterations
+default   [  54% ] 120/120 VUs  06m59.8s/13m00.0s
+time="2026-12-07T08:35:02Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (07m00.8s), 120/120 VUs, 4820 complete and 0 interrupted iterations
+default   [  54% ] 120/120 VUs  07m00.8s/13m00.0s
+
+running (07m01.8s), 120/120 VUs, 4841 complete and 0 interrupted iterations
+default   [  54% ] 120/120 VUs  07m01.8s/13m00.0s
+
+running (07m02.8s), 120/120 VUs, 4861 complete and 0 interrupted iterations
+default   [  54% ] 120/120 VUs  07m02.8s/13m00.0s
+
+running (07m03.8s), 120/120 VUs, 4877 complete and 0 interrupted iterations
+default   [  54% ] 120/120 VUs  07m03.8s/13m00.0s
+
+running (07m04.8s), 120/120 VUs, 4905 complete and 0 interrupted iterations
+default   [  54% ] 120/120 VUs  07m04.8s/13m00.0s
+
+running (07m05.8s), 120/120 VUs, 4919 complete and 0 interrupted iterations
+default   [  55% ] 120/120 VUs  07m05.8s/13m00.0s
+
+running (07m06.8s), 120/120 VUs, 4938 complete and 0 interrupted iterations
+default   [  55% ] 120/120 VUs  07m06.8s/13m00.0s
+
+running (07m07.8s), 120/120 VUs, 4946 complete and 0 interrupted iterations
+default   [  55% ] 120/120 VUs  07m07.8s/13m00.0s
+
+running (07m08.8s), 120/120 VUs, 4961 complete and 0 interrupted iterations
+default   [  55% ] 120/120 VUs  07m08.8s/13m00.0s
+
+running (07m09.8s), 120/120 VUs, 4973 complete and 0 interrupted iterations
+default   [  55% ] 120/120 VUs  07m09.8s/13m00.0s
+
+running (07m10.8s), 120/120 VUs, 4994 complete and 0 interrupted iterations
+default   [  55% ] 120/120 VUs  07m10.8s/13m00.0s
+
+running (07m11.8s), 120/120 VUs, 5014 complete and 0 interrupted iterations
+default   [  55% ] 120/120 VUs  07m11.8s/13m00.0s
+
+running (07m12.8s), 120/120 VUs, 5031 complete and 0 interrupted iterations
+default   [  55% ] 120/120 VUs  07m12.8s/13m00.0s
+time="2026-12-07T08:35:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:35:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:35:15Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (07m13.8s), 120/120 VUs, 5067 complete and 0 interrupted iterations
+default   [  56% ] 120/120 VUs  07m13.8s/13m00.0s
+
+running (07m14.8s), 120/120 VUs, 5081 complete and 0 interrupted iterations
+default   [  56% ] 120/120 VUs  07m14.8s/13m00.0s
+
+running (07m15.8s), 120/120 VUs, 5098 complete and 0 interrupted iterations
+default   [  56% ] 120/120 VUs  07m15.8s/13m00.0s
+
+running (07m16.8s), 120/120 VUs, 5115 complete and 0 interrupted iterations
+default   [  56% ] 120/120 VUs  07m16.8s/13m00.0s
+time="2026-12-07T08:35:19Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (07m17.8s), 120/120 VUs, 5141 complete and 0 interrupted iterations
+default   [  56% ] 120/120 VUs  07m17.8s/13m00.0s
+time="2026-12-07T08:35:20Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:35:20Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (07m18.8s), 120/120 VUs, 5158 complete and 0 interrupted iterations
+default   [  56% ] 120/120 VUs  07m18.8s/13m00.0s
+
+running (07m19.8s), 120/120 VUs, 5183 complete and 0 interrupted iterations
+default   [  56% ] 120/120 VUs  07m19.8s/13m00.0s
+
+running (07m20.8s), 120/120 VUs, 5202 complete and 0 interrupted iterations
+default   [  57% ] 120/120 VUs  07m20.8s/13m00.0s
+
+running (07m21.8s), 120/120 VUs, 5219 complete and 0 interrupted iterations
+default   [  57% ] 120/120 VUs  07m21.8s/13m00.0s
+
+running (07m22.8s), 120/120 VUs, 5239 complete and 0 interrupted iterations
+default   [  57% ] 120/120 VUs  07m22.8s/13m00.0s
+
+running (07m23.8s), 120/120 VUs, 5271 complete and 0 interrupted iterations
+default   [  57% ] 120/120 VUs  07m23.8s/13m00.0s
+
+running (07m24.8s), 120/120 VUs, 5294 complete and 0 interrupted iterations
+default   [  57% ] 120/120 VUs  07m24.8s/13m00.0s
+
+running (07m25.8s), 120/120 VUs, 5330 complete and 0 interrupted iterations
+default   [  57% ] 120/120 VUs  07m25.8s/13m00.0s
+
+running (07m26.8s), 120/120 VUs, 5353 complete and 0 interrupted iterations
+default   [  57% ] 120/120 VUs  07m26.8s/13m00.0s
+
+running (07m27.8s), 120/120 VUs, 5369 complete and 0 interrupted iterations
+default   [  57% ] 120/120 VUs  07m27.8s/13m00.0s
+
+running (07m28.8s), 120/120 VUs, 5386 complete and 0 interrupted iterations
+default   [  58% ] 120/120 VUs  07m28.8s/13m00.0s
+
+running (07m29.8s), 120/120 VUs, 5407 complete and 0 interrupted iterations
+default   [  58% ] 120/120 VUs  07m29.8s/13m00.0s
+
+running (07m30.8s), 120/120 VUs, 5433 complete and 0 interrupted iterations
+default   [  58% ] 120/120 VUs  07m30.8s/13m00.0s
+
+running (07m31.8s), 120/120 VUs, 5456 complete and 0 interrupted iterations
+default   [  58% ] 120/120 VUs  07m31.8s/13m00.0s
+
+running (07m32.8s), 120/120 VUs, 5475 complete and 0 interrupted iterations
+default   [  58% ] 120/120 VUs  07m32.8s/13m00.0s
+
+running (07m33.8s), 120/120 VUs, 5511 complete and 0 interrupted iterations
+default   [  58% ] 120/120 VUs  07m33.8s/13m00.0s
+
+running (07m34.8s), 120/120 VUs, 5539 complete and 0 interrupted iterations
+default   [  58% ] 120/120 VUs  07m34.8s/13m00.0s
+time="2026-12-07T08:35:37Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (07m35.8s), 120/120 VUs, 5552 complete and 0 interrupted iterations
+default   [  58% ] 120/120 VUs  07m35.8s/13m00.0s
+
+running (07m36.8s), 120/120 VUs, 5575 complete and 0 interrupted iterations
+default   [  59% ] 120/120 VUs  07m36.8s/13m00.0s
+time="2026-12-07T08:35:38Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (07m37.8s), 120/120 VUs, 5599 complete and 0 interrupted iterations
+default   [  59% ] 120/120 VUs  07m37.8s/13m00.0s
+time="2026-12-07T08:35:40Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:35:40Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (07m38.8s), 120/120 VUs, 5626 complete and 0 interrupted iterations
+default   [  59% ] 120/120 VUs  07m38.8s/13m00.0s
+
+running (07m39.8s), 120/120 VUs, 5648 complete and 0 interrupted iterations
+default   [  59% ] 120/120 VUs  07m39.8s/13m00.0s
+
+running (07m40.8s), 120/120 VUs, 5665 complete and 0 interrupted iterations
+default   [  59% ] 120/120 VUs  07m40.8s/13m00.0s
+
+running (07m41.8s), 120/120 VUs, 5689 complete and 0 interrupted iterations
+default   [  59% ] 120/120 VUs  07m41.8s/13m00.0s
+
+running (07m42.8s), 120/120 VUs, 5728 complete and 0 interrupted iterations
+default   [  59% ] 120/120 VUs  07m42.8s/13m00.0s
+
+running (07m43.8s), 120/120 VUs, 5750 complete and 0 interrupted iterations
+default   [  59% ] 120/120 VUs  07m43.8s/13m00.0s
+
+running (07m44.8s), 120/120 VUs, 5775 complete and 0 interrupted iterations
+default   [  60% ] 120/120 VUs  07m44.8s/13m00.0s
+time="2026-12-07T08:35:46Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (07m45.8s), 120/120 VUs, 5803 complete and 0 interrupted iterations
+default   [  60% ] 120/120 VUs  07m45.8s/13m00.0s
+
+running (07m46.8s), 120/120 VUs, 5825 complete and 0 interrupted iterations
+default   [  60% ] 120/120 VUs  07m46.8s/13m00.0s
+
+running (07m47.8s), 120/120 VUs, 5844 complete and 0 interrupted iterations
+default   [  60% ] 120/120 VUs  07m47.8s/13m00.0s
+
+running (07m48.8s), 120/120 VUs, 5868 complete and 0 interrupted iterations
+default   [  60% ] 120/120 VUs  07m48.8s/13m00.0s
+
+running (07m49.8s), 120/120 VUs, 5890 complete and 0 interrupted iterations
+default   [  60% ] 120/120 VUs  07m49.8s/13m00.0s
+
+running (07m50.8s), 120/120 VUs, 5924 complete and 0 interrupted iterations
+default   [  60% ] 120/120 VUs  07m50.8s/13m00.0s
+
+running (07m51.8s), 120/120 VUs, 5955 complete and 0 interrupted iterations
+default   [  60% ] 120/120 VUs  07m51.8s/13m00.0s
+
+running (07m52.8s), 120/120 VUs, 5983 complete and 0 interrupted iterations
+default   [  61% ] 120/120 VUs  07m52.8s/13m00.0s
+
+running (07m53.8s), 120/120 VUs, 6004 complete and 0 interrupted iterations
+default   [  61% ] 120/120 VUs  07m53.8s/13m00.0s
+
+running (07m54.8s), 120/120 VUs, 6026 complete and 0 interrupted iterations
+default   [  61% ] 120/120 VUs  07m54.8s/13m00.0s
+time="2026-12-07T08:35:57Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (07m55.8s), 120/120 VUs, 6049 complete and 0 interrupted iterations
+default   [  61% ] 120/120 VUs  07m55.8s/13m00.0s
+time="2026-12-07T08:35:58Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (07m56.8s), 120/120 VUs, 6091 complete and 0 interrupted iterations
+default   [  61% ] 120/120 VUs  07m56.8s/13m00.0s
+
+running (07m57.8s), 120/120 VUs, 6124 complete and 0 interrupted iterations
+default   [  61% ] 120/120 VUs  07m57.8s/13m00.0s
+time="2026-12-07T08:35:59Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (07m58.8s), 120/120 VUs, 6142 complete and 0 interrupted iterations
+default   [  61% ] 120/120 VUs  07m58.8s/13m00.0s
+
+running (07m59.8s), 120/120 VUs, 6161 complete and 0 interrupted iterations
+default   [  62% ] 120/120 VUs  07m59.8s/13m00.0s
+
+running (08m00.8s), 120/120 VUs, 6183 complete and 0 interrupted iterations
+default   [  62% ] 120/120 VUs  08m00.8s/13m00.0s
+
+running (08m01.8s), 120/120 VUs, 6206 complete and 0 interrupted iterations
+default   [  62% ] 120/120 VUs  08m01.8s/13m00.0s
+
+running (08m02.8s), 120/120 VUs, 6232 complete and 0 interrupted iterations
+default   [  62% ] 120/120 VUs  08m02.8s/13m00.0s
+
+running (08m03.8s), 120/120 VUs, 6260 complete and 0 interrupted iterations
+default   [  62% ] 120/120 VUs  08m03.8s/13m00.0s
+
+running (08m04.8s), 120/120 VUs, 6284 complete and 0 interrupted iterations
+default   [  62% ] 120/120 VUs  08m04.8s/13m00.0s
+
+running (08m05.8s), 120/120 VUs, 6312 complete and 0 interrupted iterations
+default   [  62% ] 120/120 VUs  08m05.8s/13m00.0s
+
+running (08m06.8s), 120/120 VUs, 6336 complete and 0 interrupted iterations
+default   [  62% ] 120/120 VUs  08m06.8s/13m00.0s
+
+running (08m07.8s), 120/120 VUs, 6372 complete and 0 interrupted iterations
+default   [  63% ] 120/120 VUs  08m07.8s/13m00.0s
+
+running (08m08.8s), 120/120 VUs, 6401 complete and 0 interrupted iterations
+default   [  63% ] 120/120 VUs  08m08.8s/13m00.0s
+
+running (08m09.8s), 120/120 VUs, 6426 complete and 0 interrupted iterations
+default   [  63% ] 120/120 VUs  08m09.8s/13m00.0s
+
+running (08m10.8s), 120/120 VUs, 6452 complete and 0 interrupted iterations
+default   [  63% ] 120/120 VUs  08m10.8s/13m00.0s
+
+running (08m11.8s), 120/120 VUs, 6474 complete and 0 interrupted iterations
+default   [  63% ] 120/120 VUs  08m11.8s/13m00.0s
+
+running (08m12.8s), 120/120 VUs, 6492 complete and 0 interrupted iterations
+default   [  63% ] 120/120 VUs  08m12.8s/13m00.0s
+
+running (08m13.8s), 120/120 VUs, 6532 complete and 0 interrupted iterations
+default   [  63% ] 120/120 VUs  08m13.8s/13m00.0s
+
+running (08m14.8s), 120/120 VUs, 6553 complete and 0 interrupted iterations
+default   [  63% ] 120/120 VUs  08m14.8s/13m00.0s
+
+running (08m15.8s), 120/120 VUs, 6581 complete and 0 interrupted iterations
+default   [  64% ] 120/120 VUs  08m15.8s/13m00.0s
+
+running (08m16.8s), 120/120 VUs, 6608 complete and 0 interrupted iterations
+default   [  64% ] 120/120 VUs  08m16.8s/13m00.0s
+
+running (08m17.8s), 120/120 VUs, 6634 complete and 0 interrupted iterations
+default   [  64% ] 120/120 VUs  08m17.8s/13m00.0s
+
+running (08m18.8s), 120/120 VUs, 6653 complete and 0 interrupted iterations
+default   [  64% ] 120/120 VUs  08m18.8s/13m00.0s
+
+running (08m19.8s), 120/120 VUs, 6684 complete and 0 interrupted iterations
+default   [  64% ] 120/120 VUs  08m19.8s/13m00.0s
+
+running (08m20.8s), 120/120 VUs, 6716 complete and 0 interrupted iterations
+default   [  64% ] 120/120 VUs  08m20.8s/13m00.0s
+
+running (08m21.8s), 120/120 VUs, 6746 complete and 0 interrupted iterations
+default   [  64% ] 120/120 VUs  08m21.8s/13m00.0s
+
+running (08m22.8s), 120/120 VUs, 6775 complete and 0 interrupted iterations
+default   [  64% ] 120/120 VUs  08m22.8s/13m00.0s
+
+running (08m23.8s), 120/120 VUs, 6802 complete and 0 interrupted iterations
+default   [  65% ] 120/120 VUs  08m23.8s/13m00.0s
+
+running (08m24.8s), 120/120 VUs, 6823 complete and 0 interrupted iterations
+default   [  65% ] 120/120 VUs  08m24.8s/13m00.0s
+
+running (08m25.8s), 120/120 VUs, 6855 complete and 0 interrupted iterations
+default   [  65% ] 120/120 VUs  08m25.8s/13m00.0s
+
+running (08m26.8s), 120/120 VUs, 6885 complete and 0 interrupted iterations
+default   [  65% ] 120/120 VUs  08m26.8s/13m00.0s
+
+running (08m27.8s), 120/120 VUs, 6903 complete and 0 interrupted iterations
+default   [  65% ] 120/120 VUs  08m27.8s/13m00.0s
+
+running (08m28.8s), 120/120 VUs, 6919 complete and 0 interrupted iterations
+default   [  65% ] 120/120 VUs  08m28.8s/13m00.0s
+
+running (08m29.8s), 120/120 VUs, 6940 complete and 0 interrupted iterations
+default   [  65% ] 120/120 VUs  08m29.8s/13m00.0s
+
+running (08m30.8s), 120/120 VUs, 6964 complete and 0 interrupted iterations
+default   [  65% ] 120/120 VUs  08m30.8s/13m00.0s
+
+running (08m31.8s), 120/120 VUs, 6980 complete and 0 interrupted iterations
+default   [  66% ] 120/120 VUs  08m31.8s/13m00.0s
+
+running (08m32.8s), 120/120 VUs, 7016 complete and 0 interrupted iterations
+default   [  66% ] 120/120 VUs  08m32.8s/13m00.0s
+
+running (08m33.8s), 120/120 VUs, 7038 complete and 0 interrupted iterations
+default   [  66% ] 120/120 VUs  08m33.8s/13m00.0s
+
+running (08m34.8s), 120/120 VUs, 7073 complete and 0 interrupted iterations
+default   [  66% ] 120/120 VUs  08m34.8s/13m00.0s
+
+running (08m35.8s), 120/120 VUs, 7088 complete and 0 interrupted iterations
+default   [  66% ] 120/120 VUs  08m35.8s/13m00.0s
+
+running (08m36.8s), 120/120 VUs, 7122 complete and 0 interrupted iterations
+default   [  66% ] 120/120 VUs  08m36.8s/13m00.0s
+
+running (08m37.8s), 120/120 VUs, 7144 complete and 0 interrupted iterations
+default   [  66% ] 120/120 VUs  08m37.8s/13m00.0s
+
+running (08m38.8s), 120/120 VUs, 7162 complete and 0 interrupted iterations
+default   [  67% ] 120/120 VUs  08m38.8s/13m00.0s
+
+running (08m39.8s), 120/120 VUs, 7189 complete and 0 interrupted iterations
+default   [  67% ] 120/120 VUs  08m39.8s/13m00.0s
+
+running (08m40.8s), 120/120 VUs, 7221 complete and 0 interrupted iterations
+default   [  67% ] 120/120 VUs  08m40.8s/13m00.0s
+
+running (08m41.8s), 120/120 VUs, 7254 complete and 0 interrupted iterations
+default   [  67% ] 120/120 VUs  08m41.8s/13m00.0s
+
+running (08m42.8s), 120/120 VUs, 7293 complete and 0 interrupted iterations
+default   [  67% ] 120/120 VUs  08m42.8s/13m00.0s
+
+running (08m43.8s), 120/120 VUs, 7311 complete and 0 interrupted iterations
+default   [  67% ] 120/120 VUs  08m43.8s/13m00.0s
+
+running (08m44.8s), 120/120 VUs, 7326 complete and 0 interrupted iterations
+default   [  67% ] 120/120 VUs  08m44.8s/13m00.0s
+
+running (08m45.8s), 120/120 VUs, 7356 complete and 0 interrupted iterations
+default   [  67% ] 120/120 VUs  08m45.8s/13m00.0s
+
+running (08m46.8s), 120/120 VUs, 7383 complete and 0 interrupted iterations
+default   [  68% ] 120/120 VUs  08m46.8s/13m00.0s
+
+running (08m47.8s), 120/120 VUs, 7408 complete and 0 interrupted iterations
+default   [  68% ] 120/120 VUs  08m47.8s/13m00.0s
+time="2026-12-07T08:36:49Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (08m48.8s), 120/120 VUs, 7440 complete and 0 interrupted iterations
+default   [  68% ] 120/120 VUs  08m48.8s/13m00.0s
+
+running (08m49.8s), 120/120 VUs, 7469 complete and 0 interrupted iterations
+default   [  68% ] 120/120 VUs  08m49.8s/13m00.0s
+
+running (08m50.8s), 120/120 VUs, 7498 complete and 0 interrupted iterations
+default   [  68% ] 120/120 VUs  08m50.8s/13m00.0s
+
+running (08m51.8s), 120/120 VUs, 7521 complete and 0 interrupted iterations
+default   [  68% ] 120/120 VUs  08m51.8s/13m00.0s
+
+running (08m52.8s), 120/120 VUs, 7544 complete and 0 interrupted iterations
+default   [  68% ] 120/120 VUs  08m52.8s/13m00.0s
+
+running (08m53.8s), 120/120 VUs, 7574 complete and 0 interrupted iterations
+default   [  68% ] 120/120 VUs  08m53.8s/13m00.0s
+
+running (08m54.8s), 120/120 VUs, 7601 complete and 0 interrupted iterations
+default   [  69% ] 120/120 VUs  08m54.8s/13m00.0s
+
+running (08m55.8s), 120/120 VUs, 7617 complete and 0 interrupted iterations
+default   [  69% ] 120/120 VUs  08m55.8s/13m00.0s
+
+running (08m56.8s), 120/120 VUs, 7645 complete and 0 interrupted iterations
+default   [  69% ] 120/120 VUs  08m56.8s/13m00.0s
+
+running (08m57.8s), 120/120 VUs, 7670 complete and 0 interrupted iterations
+default   [  69% ] 120/120 VUs  08m57.8s/13m00.0s
+time="2026-12-07T08:37:00Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": read tcp 10.0.0.243:49216->68.221.245.116:80: read: connection reset by peer"
+time="2026-12-07T08:37:00Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:37:00Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:37:00Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:37:00Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (08m58.8s), 120/120 VUs, 7715 complete and 0 interrupted iterations
+default   [  69% ] 120/120 VUs  08m58.8s/13m00.0s
+time="2026-12-07T08:37:01Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (08m59.8s), 120/120 VUs, 7737 complete and 0 interrupted iterations
+default   [  69% ] 120/120 VUs  08m59.8s/13m00.0s
+time="2026-12-07T08:37:02Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:37:02Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (09m00.8s), 120/120 VUs, 7765 complete and 0 interrupted iterations
+default   [  69% ] 120/120 VUs  09m00.8s/13m00.0s
+time="2026-12-07T08:37:03Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:37:03Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (09m01.8s), 120/120 VUs, 7779 complete and 0 interrupted iterations
+default   [  69% ] 120/120 VUs  09m01.8s/13m00.0s
+
+running (09m02.8s), 120/120 VUs, 7793 complete and 0 interrupted iterations
+default   [  70% ] 120/120 VUs  09m02.8s/13m00.0s
+time="2026-12-07T08:37:05Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (09m03.8s), 120/120 VUs, 7808 complete and 0 interrupted iterations
+default   [  70% ] 120/120 VUs  09m03.8s/13m00.0s
+
+running (09m04.8s), 120/120 VUs, 7829 complete and 0 interrupted iterations
+default   [  70% ] 120/120 VUs  09m04.8s/13m00.0s
+
+running (09m05.8s), 120/120 VUs, 7845 complete and 0 interrupted iterations
+default   [  70% ] 120/120 VUs  09m05.8s/13m00.0s
+
+running (09m06.8s), 120/120 VUs, 7865 complete and 0 interrupted iterations
+default   [  70% ] 120/120 VUs  09m06.8s/13m00.0s
+
+running (09m07.8s), 120/120 VUs, 7887 complete and 0 interrupted iterations
+default   [  70% ] 120/120 VUs  09m07.8s/13m00.0s
+
+running (09m08.8s), 120/120 VUs, 7905 complete and 0 interrupted iterations
+default   [  70% ] 120/120 VUs  09m08.8s/13m00.0s
+time="2026-12-07T08:37:11Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (09m09.8s), 120/120 VUs, 7926 complete and 0 interrupted iterations
+default   [  70% ] 120/120 VUs  09m09.8s/13m00.0s
+
+running (09m10.8s), 120/120 VUs, 7934 complete and 0 interrupted iterations
+default   [  71% ] 120/120 VUs  09m10.8s/13m00.0s
+
+running (09m11.8s), 120/120 VUs, 7949 complete and 0 interrupted iterations
+default   [  71% ] 120/120 VUs  09m11.8s/13m00.0s
+
+running (09m12.9s), 120/120 VUs, 7978 complete and 0 interrupted iterations
+default   [  71% ] 120/120 VUs  09m12.9s/13m00.0s
+
+running (09m13.8s), 120/120 VUs, 8007 complete and 0 interrupted iterations
+default   [  71% ] 120/120 VUs  09m13.8s/13m00.0s
+
+running (09m14.8s), 120/120 VUs, 8035 complete and 0 interrupted iterations
+default   [  71% ] 120/120 VUs  09m14.8s/13m00.0s
+
+running (09m15.8s), 120/120 VUs, 8054 complete and 0 interrupted iterations
+default   [  71% ] 120/120 VUs  09m15.8s/13m00.0s
+
+running (09m16.8s), 120/120 VUs, 8078 complete and 0 interrupted iterations
+default   [  71% ] 120/120 VUs  09m16.8s/13m00.0s
+
+running (09m17.8s), 120/120 VUs, 8092 complete and 0 interrupted iterations
+default   [  72% ] 120/120 VUs  09m17.8s/13m00.0s
+
+running (09m18.8s), 120/120 VUs, 8119 complete and 0 interrupted iterations
+default   [  72% ] 120/120 VUs  09m18.8s/13m00.0s
+
+running (09m19.8s), 120/120 VUs, 8154 complete and 0 interrupted iterations
+default   [  72% ] 120/120 VUs  09m19.8s/13m00.0s
+
+running (09m20.8s), 120/120 VUs, 8175 complete and 0 interrupted iterations
+default   [  72% ] 120/120 VUs  09m20.8s/13m00.0s
+
+running (09m21.8s), 120/120 VUs, 8194 complete and 0 interrupted iterations
+default   [  72% ] 120/120 VUs  09m21.8s/13m00.0s
+
+running (09m22.8s), 120/120 VUs, 8218 complete and 0 interrupted iterations
+default   [  72% ] 120/120 VUs  09m22.8s/13m00.0s
+
+running (09m23.8s), 120/120 VUs, 8255 complete and 0 interrupted iterations
+default   [  72% ] 120/120 VUs  09m23.8s/13m00.0s
+
+running (09m24.8s), 120/120 VUs, 8275 complete and 0 interrupted iterations
+default   [  72% ] 120/120 VUs  09m24.8s/13m00.0s
+
+running (09m25.8s), 120/120 VUs, 8293 complete and 0 interrupted iterations
+default   [  73% ] 120/120 VUs  09m25.8s/13m00.0s
+time="2026-12-07T08:37:27Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:37:28Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (09m26.8s), 120/120 VUs, 8322 complete and 0 interrupted iterations
+default   [  73% ] 120/120 VUs  09m26.8s/13m00.0s
+time="2026-12-07T08:37:28Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:37:29Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:37:29Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (09m27.8s), 120/120 VUs, 8339 complete and 0 interrupted iterations
+default   [  73% ] 120/120 VUs  09m27.8s/13m00.0s
+time="2026-12-07T08:37:30Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (09m28.8s), 120/120 VUs, 8373 complete and 0 interrupted iterations
+default   [  73% ] 120/120 VUs  09m28.8s/13m00.0s
+
+running (09m29.8s), 120/120 VUs, 8402 complete and 0 interrupted iterations
+default   [  73% ] 120/120 VUs  09m29.8s/13m00.0s
+
+running (09m30.8s), 120/120 VUs, 8419 complete and 0 interrupted iterations
+default   [  73% ] 120/120 VUs  09m30.8s/13m00.0s
+
+running (09m31.8s), 120/120 VUs, 8437 complete and 0 interrupted iterations
+default   [  73% ] 120/120 VUs  09m31.8s/13m00.0s
+
+running (09m32.8s), 120/120 VUs, 8460 complete and 0 interrupted iterations
+default   [  73% ] 120/120 VUs  09m32.8s/13m00.0s
+
+running (09m33.8s), 120/120 VUs, 8483 complete and 0 interrupted iterations
+default   [  74% ] 120/120 VUs  09m33.8s/13m00.0s
+
+running (09m34.8s), 120/120 VUs, 8496 complete and 0 interrupted iterations
+default   [  74% ] 120/120 VUs  09m34.8s/13m00.0s
+
+running (09m35.8s), 120/120 VUs, 8531 complete and 0 interrupted iterations
+default   [  74% ] 120/120 VUs  09m35.8s/13m00.0s
+
+running (09m36.8s), 120/120 VUs, 8542 complete and 0 interrupted iterations
+default   [  74% ] 120/120 VUs  09m36.8s/13m00.0s
+
+running (09m37.9s), 120/120 VUs, 8570 complete and 0 interrupted iterations
+default   [  74% ] 120/120 VUs  09m37.9s/13m00.0s
+
+running (09m38.8s), 120/120 VUs, 8594 complete and 0 interrupted iterations
+default   [  74% ] 120/120 VUs  09m38.8s/13m00.0s
+
+running (09m39.8s), 120/120 VUs, 8612 complete and 0 interrupted iterations
+default   [  74% ] 120/120 VUs  09m39.8s/13m00.0s
+
+running (09m40.8s), 120/120 VUs, 8643 complete and 0 interrupted iterations
+default   [  74% ] 120/120 VUs  09m40.8s/13m00.0s
+
+running (09m41.8s), 120/120 VUs, 8653 complete and 0 interrupted iterations
+default   [  75% ] 120/120 VUs  09m41.8s/13m00.0s
+
+running (09m42.8s), 120/120 VUs, 8679 complete and 0 interrupted iterations
+default   [  75% ] 120/120 VUs  09m42.8s/13m00.0s
+
+running (09m43.8s), 120/120 VUs, 8703 complete and 0 interrupted iterations
+default   [  75% ] 120/120 VUs  09m43.8s/13m00.0s
+
+running (09m44.8s), 120/120 VUs, 8739 complete and 0 interrupted iterations
+default   [  75% ] 120/120 VUs  09m44.8s/13m00.0s
+
+running (09m45.8s), 120/120 VUs, 8771 complete and 0 interrupted iterations
+default   [  75% ] 120/120 VUs  09m45.8s/13m00.0s
+
+running (09m46.8s), 120/120 VUs, 8786 complete and 0 interrupted iterations
+default   [  75% ] 120/120 VUs  09m46.8s/13m00.0s
+
+running (09m47.8s), 120/120 VUs, 8799 complete and 0 interrupted iterations
+default   [  75% ] 120/120 VUs  09m47.8s/13m00.0s
+
+running (09m48.8s), 120/120 VUs, 8822 complete and 0 interrupted iterations
+default   [  75% ] 120/120 VUs  09m48.8s/13m00.0s
+
+running (09m49.8s), 120/120 VUs, 8844 complete and 0 interrupted iterations
+default   [  76% ] 120/120 VUs  09m49.8s/13m00.0s
+
+running (09m50.8s), 120/120 VUs, 8867 complete and 0 interrupted iterations
+default   [  76% ] 120/120 VUs  09m50.8s/13m00.0s
+
+running (09m51.8s), 120/120 VUs, 8903 complete and 0 interrupted iterations
+default   [  76% ] 120/120 VUs  09m51.8s/13m00.0s
+
+running (09m52.8s), 120/120 VUs, 8932 complete and 0 interrupted iterations
+default   [  76% ] 120/120 VUs  09m52.8s/13m00.0s
+
+running (09m53.8s), 120/120 VUs, 8952 complete and 0 interrupted iterations
+default   [  76% ] 120/120 VUs  09m53.8s/13m00.0s
+
+running (09m54.8s), 120/120 VUs, 8977 complete and 0 interrupted iterations
+default   [  76% ] 120/120 VUs  09m54.8s/13m00.0s
+
+running (09m55.8s), 120/120 VUs, 9002 complete and 0 interrupted iterations
+default   [  76% ] 120/120 VUs  09m55.8s/13m00.0s
+
+running (09m56.8s), 120/120 VUs, 9028 complete and 0 interrupted iterations
+default   [  77% ] 120/120 VUs  09m56.8s/13m00.0s
+
+running (09m57.8s), 120/120 VUs, 9060 complete and 0 interrupted iterations
+default   [  77% ] 120/120 VUs  09m57.8s/13m00.0s
+
+running (09m58.8s), 120/120 VUs, 9079 complete and 0 interrupted iterations
+default   [  77% ] 120/120 VUs  09m58.8s/13m00.0s
+
+running (09m59.8s), 120/120 VUs, 9103 complete and 0 interrupted iterations
+default   [  77% ] 120/120 VUs  09m59.8s/13m00.0s
+
+running (10m00.8s), 120/120 VUs, 9134 complete and 0 interrupted iterations
+default   [  77% ] 120/120 VUs  10m00.8s/13m00.0s
+
+running (10m01.8s), 120/120 VUs, 9157 complete and 0 interrupted iterations
+default   [  77% ] 120/120 VUs  10m01.8s/13m00.0s
+
+running (10m02.8s), 120/120 VUs, 9183 complete and 0 interrupted iterations
+default   [  77% ] 120/120 VUs  10m02.8s/13m00.0s
+
+running (10m03.8s), 120/120 VUs, 9214 complete and 0 interrupted iterations
+default   [  77% ] 120/120 VUs  10m03.8s/13m00.0s
+
+running (10m04.8s), 120/120 VUs, 9238 complete and 0 interrupted iterations
+default   [  78% ] 120/120 VUs  10m04.8s/13m00.0s
+
+running (10m05.9s), 120/120 VUs, 9266 complete and 0 interrupted iterations
+default   [  78% ] 120/120 VUs  10m05.9s/13m00.0s
+
+running (10m06.8s), 120/120 VUs, 9292 complete and 0 interrupted iterations
+default   [  78% ] 120/120 VUs  10m06.8s/13m00.0s
+
+running (10m07.8s), 120/120 VUs, 9321 complete and 0 interrupted iterations
+default   [  78% ] 120/120 VUs  10m07.8s/13m00.0s
+
+running (10m08.8s), 120/120 VUs, 9340 complete and 0 interrupted iterations
+default   [  78% ] 120/120 VUs  10m08.8s/13m00.0s
+
+running (10m09.8s), 120/120 VUs, 9368 complete and 0 interrupted iterations
+default   [  78% ] 120/120 VUs  10m09.8s/13m00.0s
+
+running (10m10.8s), 120/120 VUs, 9396 complete and 0 interrupted iterations
+default   [  78% ] 120/120 VUs  10m10.8s/13m00.0s
+
+running (10m11.9s), 120/120 VUs, 9419 complete and 0 interrupted iterations
+default   [  78% ] 120/120 VUs  10m11.9s/13m00.0s
+
+running (10m12.8s), 120/120 VUs, 9453 complete and 0 interrupted iterations
+default   [  79% ] 120/120 VUs  10m12.8s/13m00.0s
+
+running (10m13.8s), 120/120 VUs, 9487 complete and 0 interrupted iterations
+default   [  79% ] 120/120 VUs  10m13.8s/13m00.0s
+
+running (10m14.8s), 120/120 VUs, 9528 complete and 0 interrupted iterations
+default   [  79% ] 120/120 VUs  10m14.8s/13m00.0s
+
+running (10m15.8s), 120/120 VUs, 9544 complete and 0 interrupted iterations
+default   [  79% ] 120/120 VUs  10m15.8s/13m00.0s
+
+running (10m16.8s), 120/120 VUs, 9560 complete and 0 interrupted iterations
+default   [  79% ] 120/120 VUs  10m16.8s/13m00.0s
+
+running (10m17.8s), 120/120 VUs, 9574 complete and 0 interrupted iterations
+default   [  79% ] 120/120 VUs  10m17.8s/13m00.0s
+
+running (10m18.8s), 120/120 VUs, 9605 complete and 0 interrupted iterations
+default   [  79% ] 120/120 VUs  10m18.8s/13m00.0s
+
+running (10m19.8s), 120/120 VUs, 9651 complete and 0 interrupted iterations
+default   [  79% ] 120/120 VUs  10m19.8s/13m00.0s
+
+running (10m20.8s), 120/120 VUs, 9668 complete and 0 interrupted iterations
+default   [  80% ] 120/120 VUs  10m20.8s/13m00.0s
+
+running (10m21.8s), 120/120 VUs, 9686 complete and 0 interrupted iterations
+default   [  80% ] 120/120 VUs  10m21.8s/13m00.0s
+
+running (10m22.8s), 120/120 VUs, 9714 complete and 0 interrupted iterations
+default   [  80% ] 120/120 VUs  10m22.8s/13m00.0s
+
+running (10m23.8s), 120/120 VUs, 9740 complete and 0 interrupted iterations
+default   [  80% ] 120/120 VUs  10m23.8s/13m00.0s
+
+running (10m24.8s), 120/120 VUs, 9763 complete and 0 interrupted iterations
+default   [  80% ] 120/120 VUs  10m24.8s/13m00.0s
+
+running (10m25.8s), 120/120 VUs, 9788 complete and 0 interrupted iterations
+default   [  80% ] 120/120 VUs  10m25.8s/13m00.0s
+
+running (10m26.8s), 120/120 VUs, 9808 complete and 0 interrupted iterations
+default   [  80% ] 120/120 VUs  10m26.8s/13m00.0s
+
+running (10m27.8s), 120/120 VUs, 9832 complete and 0 interrupted iterations
+default   [  80% ] 120/120 VUs  10m27.8s/13m00.0s
+
+running (10m28.8s), 120/120 VUs, 9883 complete and 0 interrupted iterations
+default   [  81% ] 120/120 VUs  10m28.8s/13m00.0s
+
+running (10m29.8s), 120/120 VUs, 9901 complete and 0 interrupted iterations
+default   [  81% ] 120/120 VUs  10m29.8s/13m00.0s
+
+running (10m30.8s), 120/120 VUs, 9920 complete and 0 interrupted iterations
+default   [  81% ] 120/120 VUs  10m30.8s/13m00.0s
+
+running (10m31.8s), 120/120 VUs, 9946 complete and 0 interrupted iterations
+default   [  81% ] 120/120 VUs  10m31.8s/13m00.0s
+
+running (10m32.8s), 120/120 VUs, 9973 complete and 0 interrupted iterations
+default   [  81% ] 120/120 VUs  10m32.8s/13m00.0s
+
+running (10m33.8s), 120/120 VUs, 9998 complete and 0 interrupted iterations
+default   [  81% ] 120/120 VUs  10m33.8s/13m00.0s
+
+running (10m34.8s), 120/120 VUs, 10030 complete and 0 interrupted iterations
+default   [  81% ] 120/120 VUs  10m34.8s/13m00.0s
+
+running (10m35.8s), 120/120 VUs, 10058 complete and 0 interrupted iterations
+default   [  82% ] 120/120 VUs  10m35.8s/13m00.0s
+
+running (10m36.8s), 120/120 VUs, 10086 complete and 0 interrupted iterations
+default   [  82% ] 120/120 VUs  10m36.8s/13m00.0s
+
+running (10m37.8s), 120/120 VUs, 10105 complete and 0 interrupted iterations
+default   [  82% ] 120/120 VUs  10m37.8s/13m00.0s
+
+running (10m38.8s), 120/120 VUs, 10151 complete and 0 interrupted iterations
+default   [  82% ] 120/120 VUs  10m38.8s/13m00.0s
+
+running (10m39.8s), 120/120 VUs, 10177 complete and 0 interrupted iterations
+default   [  82% ] 120/120 VUs  10m39.8s/13m00.0s
+
+running (10m40.8s), 120/120 VUs, 10198 complete and 0 interrupted iterations
+default   [  82% ] 120/120 VUs  10m40.8s/13m00.0s
+
+running (10m41.8s), 120/120 VUs, 10218 complete and 0 interrupted iterations
+default   [  82% ] 120/120 VUs  10m41.8s/13m00.0s
+
+running (10m42.8s), 120/120 VUs, 10237 complete and 0 interrupted iterations
+default   [  82% ] 120/120 VUs  10m42.8s/13m00.0s
+
+running (10m43.8s), 120/120 VUs, 10280 complete and 0 interrupted iterations
+default   [  83% ] 120/120 VUs  10m43.8s/13m00.0s
+
+running (10m44.8s), 120/120 VUs, 10303 complete and 0 interrupted iterations
+default   [  83% ] 120/120 VUs  10m44.8s/13m00.0s
+
+running (10m45.8s), 120/120 VUs, 10332 complete and 0 interrupted iterations
+default   [  83% ] 120/120 VUs  10m45.8s/13m00.0s
+
+running (10m46.8s), 120/120 VUs, 10358 complete and 0 interrupted iterations
+default   [  83% ] 120/120 VUs  10m46.8s/13m00.0s
+
+running (10m47.8s), 120/120 VUs, 10379 complete and 0 interrupted iterations
+default   [  83% ] 120/120 VUs  10m47.8s/13m00.0s
+
+running (10m48.8s), 120/120 VUs, 10399 complete and 0 interrupted iterations
+default   [  83% ] 120/120 VUs  10m48.8s/13m00.0s
+
+running (10m49.8s), 120/120 VUs, 10423 complete and 0 interrupted iterations
+default   [  83% ] 120/120 VUs  10m49.8s/13m00.0s
+
+running (10m50.8s), 120/120 VUs, 10456 complete and 0 interrupted iterations
+default   [  83% ] 120/120 VUs  10m50.8s/13m00.0s
+
+running (10m51.8s), 120/120 VUs, 10486 complete and 0 interrupted iterations
+default   [  84% ] 120/120 VUs  10m51.8s/13m00.0s
+
+running (10m52.8s), 120/120 VUs, 10517 complete and 0 interrupted iterations
+default   [  84% ] 120/120 VUs  10m52.8s/13m00.0s
+
+running (10m53.8s), 120/120 VUs, 10543 complete and 0 interrupted iterations
+default   [  84% ] 120/120 VUs  10m53.8s/13m00.0s
+
+running (10m54.8s), 120/120 VUs, 10560 complete and 0 interrupted iterations
+default   [  84% ] 120/120 VUs  10m54.8s/13m00.0s
+
+running (10m55.8s), 120/120 VUs, 10584 complete and 0 interrupted iterations
+default   [  84% ] 120/120 VUs  10m55.8s/13m00.0s
+
+running (10m56.8s), 120/120 VUs, 10607 complete and 0 interrupted iterations
+default   [  84% ] 120/120 VUs  10m56.8s/13m00.0s
+
+running (10m57.8s), 120/120 VUs, 10639 complete and 0 interrupted iterations
+default   [  84% ] 120/120 VUs  10m57.8s/13m00.0s
+
+running (10m58.8s), 120/120 VUs, 10666 complete and 0 interrupted iterations
+default   [  84% ] 120/120 VUs  10m58.8s/13m00.0s
+
+running (10m59.8s), 120/120 VUs, 10690 complete and 0 interrupted iterations
+default   [  85% ] 120/120 VUs  10m59.8s/13m00.0s
+time="2026-12-07T08:39:02Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (11m00.8s), 120/120 VUs, 10712 complete and 0 interrupted iterations
+default   [  85% ] 120/120 VUs  11m00.8s/13m00.0s
+
+running (11m01.8s), 120/120 VUs, 10726 complete and 0 interrupted iterations
+default   [  85% ] 120/120 VUs  11m01.8s/13m00.0s
+time="2026-12-07T08:39:04Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (11m02.8s), 119/120 VUs, 10757 complete and 0 interrupted iterations
+default   [  85% ] 119/120 VUs  11m02.8s/13m00.0s
+
+running (11m03.8s), 119/120 VUs, 10781 complete and 0 interrupted iterations
+default   [  85% ] 119/120 VUs  11m03.8s/13m00.0s
+
+running (11m04.8s), 119/120 VUs, 10803 complete and 0 interrupted iterations
+default   [  85% ] 119/120 VUs  11m04.8s/13m00.0s
+
+running (11m05.8s), 118/120 VUs, 10826 complete and 0 interrupted iterations
+default   [  85% ] 118/120 VUs  11m05.8s/13m00.0s
+
+running (11m06.8s), 118/120 VUs, 10857 complete and 0 interrupted iterations
+default   [  85% ] 118/120 VUs  11m06.8s/13m00.0s
+time="2026-12-07T08:39:09Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (11m07.8s), 117/120 VUs, 10892 complete and 0 interrupted iterations
+default   [  86% ] 117/120 VUs  11m07.8s/13m00.0s
+
+running (11m08.8s), 117/120 VUs, 10908 complete and 0 interrupted iterations
+default   [  86% ] 117/120 VUs  11m08.8s/13m00.0s
+
+running (11m09.8s), 115/120 VUs, 10933 complete and 0 interrupted iterations
+default   [  86% ] 115/120 VUs  11m09.8s/13m00.0s
+
+running (11m10.8s), 114/120 VUs, 10952 complete and 0 interrupted iterations
+default   [  86% ] 114/120 VUs  11m10.8s/13m00.0s
+
+running (11m11.8s), 112/120 VUs, 10967 complete and 0 interrupted iterations
+default   [  86% ] 112/120 VUs  11m11.8s/13m00.0s
+
+running (11m12.8s), 110/120 VUs, 11001 complete and 0 interrupted iterations
+default   [  86% ] 110/120 VUs  11m12.8s/13m00.0s
+
+running (11m13.8s), 109/120 VUs, 11033 complete and 0 interrupted iterations
+default   [  86% ] 109/120 VUs  11m13.8s/13m00.0s
+
+running (11m14.8s), 108/120 VUs, 11064 complete and 0 interrupted iterations
+default   [  87% ] 108/120 VUs  11m14.8s/13m00.0s
+
+running (11m15.8s), 108/120 VUs, 11085 complete and 0 interrupted iterations
+default   [  87% ] 108/120 VUs  11m15.8s/13m00.0s
+
+running (11m16.8s), 107/120 VUs, 11107 complete and 0 interrupted iterations
+default   [  87% ] 107/120 VUs  11m16.8s/13m00.0s
+
+running (11m17.8s), 107/120 VUs, 11124 complete and 0 interrupted iterations
+default   [  87% ] 107/120 VUs  11m17.8s/13m00.0s
+
+running (11m18.8s), 105/120 VUs, 11152 complete and 0 interrupted iterations
+default   [  87% ] 105/120 VUs  11m18.8s/13m00.0s
+
+running (11m19.8s), 103/120 VUs, 11182 complete and 0 interrupted iterations
+default   [  87% ] 103/120 VUs  11m19.8s/13m00.0s
+
+running (11m20.8s), 103/120 VUs, 11208 complete and 0 interrupted iterations
+default   [  87% ] 103/120 VUs  11m20.8s/13m00.0s
+
+running (11m21.8s), 101/120 VUs, 11233 complete and 0 interrupted iterations
+default   [  87% ] 101/120 VUs  11m21.8s/13m00.0s
+
+running (11m22.8s), 100/120 VUs, 11267 complete and 0 interrupted iterations
+default   [  88% ] 100/120 VUs  11m22.8s/13m00.0s
+
+running (11m23.8s), 099/120 VUs, 11279 complete and 0 interrupted iterations
+default   [  88% ] 099/120 VUs  11m23.8s/13m00.0s
+
+running (11m24.8s), 099/120 VUs, 11310 complete and 0 interrupted iterations
+default   [  88% ] 099/120 VUs  11m24.8s/13m00.0s
+
+running (11m25.8s), 099/120 VUs, 11327 complete and 0 interrupted iterations
+default   [  88% ] 099/120 VUs  11m25.8s/13m00.0s
+
+running (11m26.8s), 097/120 VUs, 11362 complete and 0 interrupted iterations
+default   [  88% ] 097/120 VUs  11m26.8s/13m00.0s
+
+running (11m27.8s), 095/120 VUs, 11379 complete and 0 interrupted iterations
+default   [  88% ] 095/120 VUs  11m27.8s/13m00.0s
+time="2026-12-07T08:39:30Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (11m28.8s), 094/120 VUs, 11403 complete and 0 interrupted iterations
+default   [  88% ] 094/120 VUs  11m28.8s/13m00.0s
+
+running (11m29.8s), 093/120 VUs, 11426 complete and 0 interrupted iterations
+default   [  88% ] 093/120 VUs  11m29.8s/13m00.0s
+
+running (11m30.8s), 093/120 VUs, 11451 complete and 0 interrupted iterations
+default   [  89% ] 093/120 VUs  11m30.8s/13m00.0s
+time="2026-12-07T08:39:32Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:39:32Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:39:33Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (11m31.8s), 090/120 VUs, 11475 complete and 0 interrupted iterations
+default   [  89% ] 090/120 VUs  11m31.8s/13m00.0s
+time="2026-12-07T08:39:33Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+time="2026-12-07T08:39:33Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (11m32.8s), 090/120 VUs, 11499 complete and 0 interrupted iterations
+default   [  89% ] 090/120 VUs  11m32.8s/13m00.0s
+
+running (11m33.8s), 090/120 VUs, 11517 complete and 0 interrupted iterations
+default   [  89% ] 090/120 VUs  11m33.8s/13m00.0s
+
+running (11m34.8s), 090/120 VUs, 11526 complete and 0 interrupted iterations
+default   [  89% ] 090/120 VUs  11m34.8s/13m00.0s
+
+running (11m35.8s), 088/120 VUs, 11549 complete and 0 interrupted iterations
+default   [  89% ] 088/120 VUs  11m35.8s/13m00.0s
+time="2026-12-07T08:39:37Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (11m36.8s), 087/120 VUs, 11573 complete and 0 interrupted iterations
+default   [  89% ] 087/120 VUs  11m36.8s/13m00.0s
+
+running (11m37.8s), 085/120 VUs, 11597 complete and 0 interrupted iterations
+default   [  89% ] 085/120 VUs  11m37.8s/13m00.0s
+time="2026-12-07T08:39:40Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (11m38.8s), 085/120 VUs, 11620 complete and 0 interrupted iterations
+default   [  90% ] 085/120 VUs  11m38.8s/13m00.0s
+
+running (11m39.8s), 084/120 VUs, 11647 complete and 0 interrupted iterations
+default   [  90% ] 084/120 VUs  11m39.8s/13m00.0s
+
+running (11m40.8s), 084/120 VUs, 11666 complete and 0 interrupted iterations
+default   [  90% ] 084/120 VUs  11m40.8s/13m00.0s
+
+running (11m41.8s), 084/120 VUs, 11684 complete and 0 interrupted iterations
+default   [  90% ] 084/120 VUs  11m41.8s/13m00.0s
+
+running (11m42.8s), 084/120 VUs, 11703 complete and 0 interrupted iterations
+default   [  90% ] 084/120 VUs  11m42.8s/13m00.0s
+
+running (11m43.8s), 083/120 VUs, 11727 complete and 0 interrupted iterations
+default   [  90% ] 083/120 VUs  11m43.8s/13m00.0s
+time="2026-12-07T08:39:46Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (11m44.8s), 081/120 VUs, 11752 complete and 0 interrupted iterations
+default   [  90% ] 081/120 VUs  11m44.8s/13m00.0s
+time="2026-12-07T08:39:47Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (11m45.8s), 081/120 VUs, 11766 complete and 0 interrupted iterations
+default   [  90% ] 081/120 VUs  11m45.8s/13m00.0s
+time="2026-12-07T08:39:48Z" level=warning msg="Request Failed" error="Get \"http://68.221.245.116/work?n=1000000\": dial tcp 68.221.245.116:80: connect: connection refused"
+
+running (11m46.8s), 080/120 VUs, 11793 complete and 0 interrupted iterations
+default   [  91% ] 080/120 VUs  11m46.8s/13m00.0s
+
+running (11m47.8s), 075/120 VUs, 11819 complete and 0 interrupted iterations
+default   [  91% ] 075/120 VUs  11m47.8s/13m00.0s
+
+running (11m48.8s), 074/120 VUs, 11838 complete and 0 interrupted iterations
+default   [  91% ] 074/120 VUs  11m48.8s/13m00.0s
+
+running (11m49.8s), 074/120 VUs, 11860 complete and 0 interrupted iterations
+default   [  91% ] 074/120 VUs  11m49.8s/13m00.0s
+
+running (11m50.8s), 074/120 VUs, 11883 complete and 0 interrupted iterations
+default   [  91% ] 074/120 VUs  11m50.8s/13m00.0s
+
+running (11m51.8s), 073/120 VUs, 11902 complete and 0 interrupted iterations
+default   [  91% ] 073/120 VUs  11m51.8s/13m00.0s
+
+running (11m52.8s), 071/120 VUs, 11924 complete and 0 interrupted iterations
+default   [  91% ] 071/120 VUs  11m52.8s/13m00.0s
+
+running (11m53.8s), 068/120 VUs, 11959 complete and 0 interrupted iterations
+default   [  92% ] 068/120 VUs  11m53.8s/13m00.0s
+
+running (11m54.8s), 067/120 VUs, 11976 complete and 0 interrupted iterations
+default   [  92% ] 067/120 VUs  11m54.8s/13m00.0s
+
+running (11m55.8s), 067/120 VUs, 11995 complete and 0 interrupted iterations
+default   [  92% ] 067/120 VUs  11m55.8s/13m00.0s
+
+running (11m56.8s), 067/120 VUs, 12014 complete and 0 interrupted iterations
+default   [  92% ] 067/120 VUs  11m56.8s/13m00.0s
+
+running (11m57.8s), 064/120 VUs, 12039 complete and 0 interrupted iterations
+default   [  92% ] 064/120 VUs  11m57.8s/13m00.0s
+
+running (11m58.8s), 062/120 VUs, 12061 complete and 0 interrupted iterations
+default   [  92% ] 062/120 VUs  11m58.8s/13m00.0s
+
+running (11m59.8s), 062/120 VUs, 12093 complete and 0 interrupted iterations
+default   [  92% ] 062/120 VUs  11m59.8s/13m00.0s
+
+running (12m00.8s), 061/120 VUs, 12109 complete and 0 interrupted iterations
+default   [  92% ] 061/120 VUs  12m00.8s/13m00.0s
+
+running (12m01.8s), 059/120 VUs, 12132 complete and 0 interrupted iterations
+default   [  93% ] 059/120 VUs  12m01.8s/13m00.0s
+
+running (12m02.8s), 059/120 VUs, 12155 complete and 0 interrupted iterations
+default   [  93% ] 059/120 VUs  12m02.8s/13m00.0s
+
+running (12m03.8s), 059/120 VUs, 12188 complete and 0 interrupted iterations
+default   [  93% ] 059/120 VUs  12m03.8s/13m00.0s
+
+running (12m04.8s), 058/120 VUs, 12212 complete and 0 interrupted iterations
+default   [  93% ] 058/120 VUs  12m04.8s/13m00.0s
+
+running (12m05.8s), 057/120 VUs, 12235 complete and 0 interrupted iterations
+default   [  93% ] 057/120 VUs  12m05.8s/13m00.0s
+
+running (12m06.8s), 057/120 VUs, 12258 complete and 0 interrupted iterations
+default   [  93% ] 057/120 VUs  12m06.8s/13m00.0s
+
+running (12m07.8s), 054/120 VUs, 12289 complete and 0 interrupted iterations
+default   [  93% ] 054/120 VUs  12m07.8s/13m00.0s
+
+running (12m08.8s), 054/120 VUs, 12307 complete and 0 interrupted iterations
+default   [  93% ] 054/120 VUs  12m08.8s/13m00.0s
+
+running (12m09.8s), 052/120 VUs, 12335 complete and 0 interrupted iterations
+default   [  94% ] 052/120 VUs  12m09.8s/13m00.0s
+
+running (12m10.8s), 050/120 VUs, 12362 complete and 0 interrupted iterations
+default   [  94% ] 050/120 VUs  12m10.8s/13m00.0s
+
+running (12m11.8s), 050/120 VUs, 12388 complete and 0 interrupted iterations
+default   [  94% ] 050/120 VUs  12m11.8s/13m00.0s
+
+running (12m12.8s), 050/120 VUs, 12415 complete and 0 interrupted iterations
+default   [  94% ] 050/120 VUs  12m12.8s/13m00.0s
+
+running (12m13.8s), 048/120 VUs, 12439 complete and 0 interrupted iterations
+default   [  94% ] 048/120 VUs  12m13.8s/13m00.0s
+
+running (12m14.8s), 047/120 VUs, 12465 complete and 0 interrupted iterations
+default   [  94% ] 047/120 VUs  12m14.8s/13m00.0s
+
+running (12m15.8s), 045/120 VUs, 12494 complete and 0 interrupted iterations
+default   [  94% ] 045/120 VUs  12m15.8s/13m00.0s
+
+running (12m16.8s), 044/120 VUs, 12519 complete and 0 interrupted iterations
+default   [  94% ] 044/120 VUs  12m16.8s/13m00.0s
+
+running (12m17.8s), 043/120 VUs, 12542 complete and 0 interrupted iterations
+default   [  95% ] 043/120 VUs  12m17.8s/13m00.0s
+
+running (12m18.8s), 042/120 VUs, 12575 complete and 0 interrupted iterations
+default   [  95% ] 042/120 VUs  12m18.8s/13m00.0s
+
+running (12m19.8s), 041/120 VUs, 12597 complete and 0 interrupted iterations
+default   [  95% ] 041/120 VUs  12m19.8s/13m00.0s
+
+running (12m20.8s), 040/120 VUs, 12625 complete and 0 interrupted iterations
+default   [  95% ] 040/120 VUs  12m20.8s/13m00.0s
+
+running (12m21.8s), 040/120 VUs, 12641 complete and 0 interrupted iterations
+default   [  95% ] 040/120 VUs  12m21.8s/13m00.0s
+
+running (12m22.8s), 040/120 VUs, 12659 complete and 0 interrupted iterations
+default   [  95% ] 040/120 VUs  12m22.8s/13m00.0s
+
+running (12m23.8s), 039/120 VUs, 12687 complete and 0 interrupted iterations
+default   [  95% ] 039/120 VUs  12m23.8s/13m00.0s
+
+running (12m24.8s), 037/120 VUs, 12716 complete and 0 interrupted iterations
+default   [  95% ] 037/120 VUs  12m24.8s/13m00.0s
+
+running (12m25.8s), 036/120 VUs, 12738 complete and 0 interrupted iterations
+default   [  96% ] 036/120 VUs  12m25.8s/13m00.0s
+
+running (12m26.8s), 036/120 VUs, 12754 complete and 0 interrupted iterations
+default   [  96% ] 036/120 VUs  12m26.8s/13m00.0s
+
+running (12m27.8s), 033/120 VUs, 12782 complete and 0 interrupted iterations
+default   [  96% ] 033/120 VUs  12m27.8s/13m00.0s
+
+running (12m28.8s), 033/120 VUs, 12794 complete and 0 interrupted iterations
+default   [  96% ] 033/120 VUs  12m28.8s/13m00.0s
+
+running (12m29.8s), 031/120 VUs, 12822 complete and 0 interrupted iterations
+default   [  96% ] 031/120 VUs  12m29.8s/13m00.0s
+
+running (12m30.8s), 030/120 VUs, 12847 complete and 0 interrupted iterations
+default   [  96% ] 030/120 VUs  12m30.8s/13m00.0s
+
+running (12m31.9s), 029/120 VUs, 12863 complete and 0 interrupted iterations
+default   [  96% ] 029/120 VUs  12m31.9s/13m00.0s
+
+running (12m32.8s), 028/120 VUs, 12889 complete and 0 interrupted iterations
+default   [  97% ] 028/120 VUs  12m32.8s/13m00.0s
+
+running (12m33.8s), 028/120 VUs, 12904 complete and 0 interrupted iterations
+default   [  97% ] 028/120 VUs  12m33.8s/13m00.0s
+
+running (12m34.8s), 026/120 VUs, 12935 complete and 0 interrupted iterations
+default   [  97% ] 026/120 VUs  12m34.8s/13m00.0s
+
+running (12m35.8s), 025/120 VUs, 12950 complete and 0 interrupted iterations
+default   [  97% ] 025/120 VUs  12m35.8s/13m00.0s
+
+running (12m36.8s), 024/120 VUs, 12977 complete and 0 interrupted iterations
+default   [  97% ] 024/120 VUs  12m36.8s/13m00.0s
+
+running (12m37.8s), 023/120 VUs, 12994 complete and 0 interrupted iterations
+default   [  97% ] 023/120 VUs  12m37.8s/13m00.0s
+
+running (12m38.8s), 022/120 VUs, 13020 complete and 0 interrupted iterations
+default   [  97% ] 022/120 VUs  12m38.8s/13m00.0s
+
+running (12m39.8s), 022/120 VUs, 13039 complete and 0 interrupted iterations
+default   [  97% ] 022/120 VUs  12m39.8s/13m00.0s
+
+running (12m40.8s), 020/120 VUs, 13060 complete and 0 interrupted iterations
+default   [  98% ] 020/120 VUs  12m40.8s/13m00.0s
+
+running (12m41.9s), 019/120 VUs, 13079 complete and 0 interrupted iterations
+default   [  98% ] 019/120 VUs  12m41.9s/13m00.0s
+
+running (12m42.8s), 019/120 VUs, 13096 complete and 0 interrupted iterations
+default   [  98% ] 019/120 VUs  12m42.8s/13m00.0s
+
+running (12m43.8s), 017/120 VUs, 13114 complete and 0 interrupted iterations
+default   [  98% ] 017/120 VUs  12m43.8s/13m00.0s
+
+running (12m44.8s), 016/120 VUs, 13134 complete and 0 interrupted iterations
+default   [  98% ] 016/120 VUs  12m44.8s/13m00.0s
+
+running (12m45.8s), 015/120 VUs, 13142 complete and 0 interrupted iterations
+default   [  98% ] 015/120 VUs  12m45.8s/13m00.0s
+
+running (12m46.8s), 015/120 VUs, 13159 complete and 0 interrupted iterations
+default   [  98% ] 015/120 VUs  12m46.8s/13m00.0s
+
+running (12m47.8s), 014/120 VUs, 13171 complete and 0 interrupted iterations
+default   [  98% ] 014/120 VUs  12m47.8s/13m00.0s
+
+running (12m48.8s), 013/120 VUs, 13183 complete and 0 interrupted iterations
+default   [  99% ] 013/120 VUs  12m48.8s/13m00.0s
+
+running (12m49.8s), 011/120 VUs, 13198 complete and 0 interrupted iterations
+default   [  99% ] 011/120 VUs  12m49.8s/13m00.0s
+
+running (12m50.8s), 010/120 VUs, 13213 complete and 0 interrupted iterations
+default   [  99% ] 010/120 VUs  12m50.8s/13m00.0s
+
+running (12m51.8s), 009/120 VUs, 13224 complete and 0 interrupted iterations
+default   [  99% ] 009/120 VUs  12m51.8s/13m00.0s
+
+running (12m52.8s), 008/120 VUs, 13237 complete and 0 interrupted iterations
+default   [  99% ] 008/120 VUs  12m52.8s/13m00.0s
+
+running (12m53.8s), 007/120 VUs, 13247 complete and 0 interrupted iterations
+default   [  99% ] 007/120 VUs  12m53.8s/13m00.0s
+
+running (12m54.9s), 006/120 VUs, 13255 complete and 0 interrupted iterations
+default   [  99% ] 006/120 VUs  12m54.9s/13m00.0s
+
+running (12m55.8s), 005/120 VUs, 13263 complete and 0 interrupted iterations
+default   [  99% ] 005/120 VUs  12m55.8s/13m00.0s
+
+running (12m56.8s), 004/120 VUs, 13270 complete and 0 interrupted iterations
+default   [ 100% ] 004/120 VUs  12m56.8s/13m00.0s
+
+running (12m57.8s), 003/120 VUs, 13275 complete and 0 interrupted iterations
+default   [ 100% ] 003/120 VUs  12m57.8s/13m00.0s
+
+running (12m58.8s), 002/120 VUs, 13279 complete and 0 interrupted iterations
+default   [ 100% ] 002/120 VUs  12m58.8s/13m00.0s
+
+running (12m59.8s), 001/120 VUs, 13282 complete and 0 interrupted iterations
+default   [ 100% ] 001/120 VUs  12m59.8s/13m00.0s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✗ 'p(95)<3000' p(95)=10.81s
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.95%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 13283  17.020677/s
+    checks_succeeded...: 99.04% 13156 out of 13283
+    checks_failed......: 0.95%  127 out of 13283
+
+    ✗ status 200
+      ↳  99% — ✓ 13156 / ✗ 127
+
+    HTTP
+    http_req_duration..............: avg=4.14s min=0s       med=3.44s max=24.92s p(90)=8.95s p(95)=10.81s
+      { expected_response:true }...: avg=4.13s min=104.86ms med=3.46s max=24.92s p(90)=8.92s p(95)=10.73s
+    http_req_failed................: 0.95%  127 out of 13283
+    http_reqs......................: 13283  17.020677/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.7s  min=528.06ms med=3.97s max=31.66s p(90)=9.61s p(95)=11.48s
+    iterations.....................: 13283  17.020677/s
+    vus............................: 1      min=1            max=120
+    vus_max........................: 120    min=120          max=120
+
+    NETWORK
+    data_received..................: 3.4 MB 4.3 kB/s
+    data_sent......................: 1.1 MB 1.4 kB/s
+
+
+
+
+running (13m00.4s), 000/120 VUs, 13283 complete and 0 interrupted iterations
+default ✓ [ 100% ] 000/120 VUs  13m0s
+time="2026-12-07T08:41:02Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
