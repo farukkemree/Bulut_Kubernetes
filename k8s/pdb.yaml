@@ -1,0 +1,10 @@
+# Cluster Autoscaler düğüm silerken en az 1 pod ayakta kalsın.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: autoscale-demo
+  namespace: autoscale-demo
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: autoscale-demo}

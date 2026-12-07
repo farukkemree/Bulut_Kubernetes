@@ -1,0 +1,30 @@
+# Horizontal Pod Autoscaler: ortalama CPU %50'yi geçince pod sayısını artırır.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: autoscale-demo
+  namespace: autoscale-demo
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: autoscale-demo
+  minReplicas: 2
+  maxReplicas: 30
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 50}
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - {type: Percent, value: 100, periodSeconds: 15}
+        - {type: Pods, value: 4, periodSeconds: 15}
+      selectPolicy: Max
+    scaleDown:
+      # Varsayılan 300 sn; demoda küçülmeyi görmek için 120 sn.
+      stabilizationWindowSeconds: 120
+      policies:
+        - {type: Percent, value: 50, periodSeconds: 30}

@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autoscale-demo
+  namespace: autoscale-demo
+  labels: {app: autoscale-demo}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: autoscale-demo}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: autoscale-demo}
+    spec:
+      containers:
+        - name: api
+          image: IMAGE_PLACEHOLDER   # deploy.sh gerçek imaj adresiyle değiştirir
+          ports:
+            - containerPort: 8080
+          env:
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+          # HPA yüzdeyi "requests" değerine göre hesaplar; bu yüzden zorunlu.
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
