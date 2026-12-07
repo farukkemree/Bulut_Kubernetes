@@ -2,7 +2,7 @@
 
 Kullanım:
   python monitoring/plot_results.py --cluster results/cluster.csv --k6 results/k6.csv \
-      --node-price 0.067 --max-nodes 4 --out results/
+      --node-price 0.048 --max-nodes 3 --out results/
 Girdi:
   cluster.csv : monitoring/collect-metrics.sh çıktısı
   k6.csv      : k6 run --out csv=... çıktısı
@@ -44,8 +44,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cluster", required=True)
     ap.add_argument("--k6")
-    ap.add_argument("--node-price", type=float, default=0.067, help="Düğüm başına saatlik USD (e2-standard-2 ~0.067)")
-    ap.add_argument("--max-nodes", type=int, default=4, help="Ölçekleme olmasaydı sürekli açık tutulacak düğüm sayısı")
+    ap.add_argument("--node-price", type=float, default=0.048, help="Düğüm başına saatlik USD (Azure Standard_B2s ~0.048)")
+    ap.add_argument("--max-nodes", type=int, default=3, help="Ölçekleme olmasaydı sürekli açık tutulacak düğüm sayısı")
     ap.add_argument("--out", default="results")
     a = ap.parse_args()
     out = Path(a.out)
