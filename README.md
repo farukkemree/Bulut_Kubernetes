@@ -294,7 +294,7 @@ Düğümler saatlik ücretlendirildiği için **deney biter bitmez** silinmelidi
 ./infra/aks/99-delete-all.sh
 ```
 
-Betik `proje7-rg` kaynak grubunu (küme, ACR, IP, diskler) ve Container Insights'ın açtığı `DefaultResourceGroup-*` grubunu siler, ardından kalan kaynak gruplarını listeler.
+Betik `proje7-rg` kaynak grubunu (küme, ACR, Log Analytics çalışma alanı, IP, diskler) siler; AKS'nin oluşturduğu `MC_*` düğüm grubu da onunla birlikte silinir.
 
 ## 11. Karşılaşılan sorunlar ve çıkarımlar
 
@@ -302,6 +302,7 @@ Betik `proje7-rg` kaynak grubunu (küme, ACR, IP, diskler) ve Container Insights
 - Varsayılan HPA scale-down penceresi 5 dk, Cluster Autoscaler'ın boş düğüm bekleme süresi 10 dk'dır; demoda küçülmeyi göstermek için sırasıyla 120 sn ve 3 dk'ya indirildi.
 - Cluster Autoscaler pod'un **gerçek CPU kullanımına değil, `requests` değerine** bakarak karar verir; bu yüzden requests değeri gerçekçi seçilmelidir.
 - Öğrenci aboneliklerinde bölge ve VM boyutu politikaları ile düşük vCPU kotası vardır; `00-check.sh` bunları kurulumdan önce gösterir.
+- İlk `az aks create` denemesi `RequestDisallowedByAzure` hatasıyla başarısız oldu: Container Insights eklentisi varsayılan Log Analytics çalışma alanını East US bölgesinde açmaya çalıştı ve bölge politikası buna izin vermedi. Çözüm olarak çalışma alanı italynorth'ta elle oluşturulup `--workspace-resource-id` ile kümeye verildi.
 - SONUÇ_YAZ: deney sırasında karşılaşılan ek sorunlar.
 
 ## 12. Yapay zekâ kullanım beyanı
