@@ -48,7 +48,7 @@ flowchart LR
     end
 
     subgraph AZ["Microsoft Azure – kaynak grubu proje7-rg"]
-        ACRB["ACR Tasks<br/>(bulutta imaj derleme)"] -->|imaj| ACR["Azure Container Registry<br/>(Basic)"]
+        ACR["Azure Container Registry<br/>(Basic)"]
         LB["Azure Load Balancer<br/>(Service type=LoadBalancer)"]
         subgraph AKS["AKS kümesi: autoscale-aks (Free tier)"]
             CP["Yönetilen kontrol katmanı<br/>(API server, metrics-server)"]
@@ -63,6 +63,7 @@ flowchart LR
         MON["Azure Monitor<br/>Container Insights + Log Analytics"]
     end
 
+    GHA["GitHub Actions<br/>docker build + push"] -->|imaj, push token| ACR
     K6 -->|HTTP GET /work| LB --> P1 & P2 & P3
     ACR -->|imaj çekme| NP
     HPA -->|replika sayısını değiştirir| NP
@@ -91,7 +92,7 @@ flowchart LR
 | **AKS Cluster Autoscaler** | Düğüm (VM) sayısını 1–3 arasında ayarlar | Projenin istediği altyapı seviyesinde ölçekleme. |
 | **Horizontal Pod Autoscaler** | Pod sayısını 2–30 arasında ayarlar | Uygulama seviyesinde ölçekleme. |
 | **Azure Container Registry (Basic)** | Docker imajlarının tutulduğu özel kayıt deposu | `--attach-acr` ile AKS'e parolasız (managed identity) bağlanır. |
-| **ACR Tasks (`az acr build`)** | İmajı bulutta derler | Bilgisayarda Docker kurulu olması gerekmez. |
+| **GitHub Actions** | İmajı derleyip ACR'ye gönderir | Azure for Students'ta ACR Tasks (`az acr build`) yasak; bilgisayarda Docker kurmaya da gerek kalmaz. ACR'ye yalnızca push yetkili bir token ile bağlanır. |
 | **Azure Load Balancer** | Dışarıdan erişilen genel IP | `Service type: LoadBalancer` ile otomatik oluşur. |
 | **Azure Monitor (Container Insights)** | Düğüm/pod CPU, bellek ve sayı grafikleri, loglar | Doküman Azure Monitor'u önerir; konsol ekran görüntüleri buradan alınır. |
 | **k6** | Yük testi | Doküman tarafından önerilen araç; aşamalı yük profili tanımlanabilir. |
@@ -144,7 +145,11 @@ Bölge kısıtlaması hatası (`RequestDisallowedByAzure`) alınırsa `export LO
 ```bash
 export ACR=proje7acr<benzersiz-ek>          # küresel benzersiz, küçük harf + rakam
 ./infra/aks/01-create-cluster.sh            # ~5-10 dk: kaynak grubu + ACR + AKS (1-3 düğüm autoscaler)
-./infra/aks/02-build-and-deploy.sh          # ACR'de imaj derle + kubectl apply, sonunda dış IP'yi yazar
+gh auth login                               # Cloud Shell'de bir kez, GitHub'a giriş
+export GH_REPO=<kullanici>/Bulut_Kubernetes
+./infra/aks/01b-github-acr-token.sh         # ACR push token'ını GitHub secret'larına yazar
+gh workflow run build-push-acr.yml -R $GH_REPO && sleep 10 && gh run watch -R $GH_REPO
+./infra/aks/02-build-and-deploy.sh          # kubectl apply, sonunda dış IP'yi yazar
 ```
 
 Doğrulama:
@@ -303,6 +308,7 @@ Betik `proje7-rg` kaynak grubunu (küme, ACR, Log Analytics çalışma alanı, I
 - Cluster Autoscaler pod'un **gerçek CPU kullanımına değil, `requests` değerine** bakarak karar verir; bu yüzden requests değeri gerçekçi seçilmelidir.
 - Öğrenci aboneliklerinde bölge ve VM boyutu politikaları ile düşük vCPU kotası vardır; `00-check.sh` bunları kurulumdan önce gösterir.
 - İkinci denemede `The VM size of Standard_B2s_v2 is not allowed in your subscription in location 'italynorth'` hatası alındı. Geçersiz bir VM boyutuyla `az aks create` çalıştırıldığında Azure izinli boyutları hata mesajında listeliyor; bu yöntemle diğer izinli bölgeler tarandı ve spaincentral seçildi (`00-check.sh` bu taramayı otomatik yapar).
+- `az acr build` çalıştırıldığında `TasksOperationsNotAllowed` hatası alındı: öğrenci aboneliklerinde ACR Tasks kapalı. İmaj derleme GitHub Actions'a taşındı; ACR'ye yalnızca push yetkili, kapsamı sınırlı bir ACR token'ı ile bağlanılıyor.
 - İlk `az aks create` denemesi `RequestDisallowedByAzure` hatasıyla başarısız oldu: Container Insights eklentisi varsayılan Log Analytics çalışma alanını East US bölgesinde açmaya çalıştı ve bölge politikası buna izin vermedi. Çözüm olarak çalışma alanı izinli bir bölgede elle oluşturulup `--workspace-resource-id` ile kümeye verildi.
 - SONUÇ_YAZ: deney sırasında karşılaşılan ek sorunlar.
 

@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-# İmajı ACR Tasks ile bulutta derler (yerelde Docker gerekmez) ve manifestleri uygular.
+# Manifestleri uygular. İmaj, GitHub Actions (build-push-acr.yml) ile ACR'ye gönderilir.
+# ACR Tasks'ın açık olduğu aboneliklerde USE_ACR_TASKS=1 ile imaj burada da derlenebilir.
 set -euo pipefail
 source "$(dirname "$0")/config.sh"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
-az acr build -r "$ACR" -t "autoscale-demo:${IMAGE_TAG}" "$ROOT"
+if [[ "${USE_ACR_TASKS:-0}" == "1" ]]; then
+  az acr build -r "$ACR" -t "autoscale-demo:${IMAGE_TAG}" "$ROOT"
+fi
+az acr repository show-tags -n "$ACR" --repository autoscale-demo -o tsv | grep -qx "$IMAGE_TAG" \
+  || { echo "HATA: $IMAGE ACR'de yok. Önce GitHub Actions iş akışını çalıştır."; exit 1; }
 
 kubectl apply -f "$ROOT/k8s/namespace.yaml"
 sed "s#IMAGE_PLACEHOLDER#${IMAGE}#" "$ROOT/k8s/deployment.yaml" | kubectl apply -f -

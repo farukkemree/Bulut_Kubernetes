@@ -1,0 +1,38 @@
+name: İmajı derle ve ACR'ye gönder
+
+# Azure for Students aboneliğinde ACR Tasks (az acr build) yasak
+# (TasksOperationsNotAllowed). Bu yüzden imaj GitHub Actions'ta derlenip
+# ACR'ye kapsamı sadece "push" olan bir ACR token'ı ile gönderilir.
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "Dockerfile", ".github/workflows/build-push-acr.yml"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "İmaj etiketi"
+        default: "1.0.0"
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    if: ${{ vars.ACR_LOGIN_SERVER != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r app/requirements-dev.txt && python -m pytest -q app/tests
+      - name: ACR'ye giriş
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ vars.ACR_LOGIN_SERVER }}
+          username: ${{ secrets.ACR_USERNAME }}
+          password: ${{ secrets.ACR_PASSWORD }}
+      - name: Derle ve gönder
+        run: |
+          TAG="${{ github.event.inputs.tag || '1.0.0' }}"
+          IMG="${{ vars.ACR_LOGIN_SERVER }}/autoscale-demo"
+          docker build -t "$IMG:$TAG" -t "$IMG:${GITHUB_SHA::7}" .
+          docker push "$IMG:$TAG"
+          docker push "$IMG:${GITHUB_SHA::7}"
