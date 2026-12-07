@@ -1,14 +1,16 @@
 # Azure (AKS) ayarları. Azure for Students aboneliğine göre küçük tutuldu.
 export RG="${RG:-proje7-rg}"
-# Öğrenci aboneliklerinde izin verilen bölgeler kısıtlı olabilir. Hata alırsan
-# 00-check.sh'nin listelediği bölgelerden birini seç: export LOCATION=...
-export LOCATION="${LOCATION:-westeurope}"
+# Azure for Students "Allowed resource deployment regions" politikası yalnızca
+# switzerlandnorth, spaincentral, polandcentral, belgiumcentral, italynorth bölgelerine
+# izin veriyor (00-check.sh ile görülebilir). Bu yüzden italynorth seçildi.
+export LOCATION="${LOCATION:-italynorth}"
 export CLUSTER="${CLUSTER:-autoscale-aks}"
 # ACR adı küresel olarak benzersiz olmalı (sadece küçük harf+rakam, 5-50 karakter).
 export ACR="${ACR:?ACR adını ayarla, ör: export ACR=proje7acrfaruk}"
 export IMAGE_TAG="${IMAGE_TAG:-1.0.0}"
 export IMAGE="${ACR}.azurecr.io/autoscale-demo:${IMAGE_TAG}"
-# B2s: 2 vCPU, 4 GB. 3 düğüm = 6 vCPU; öğrenci kotasına sığar.
-export NODE_SIZE="${NODE_SIZE:-Standard_B2s}"
+# Öğrenci kotası: bölge başına toplam 6 vCPU; "BS" ailesi 4, "Bsv2" ailesi 10 vCPU.
+# B2s_v2 (2 vCPU, 8 GB, Bsv2 ailesi) ile 3 düğüm = 6 vCPU kotaya tam sığar.
+export NODE_SIZE="${NODE_SIZE:-Standard_B2s_v2}"
 export MIN_NODES="${MIN_NODES:-1}"
 export MAX_NODES="${MAX_NODES:-3}"

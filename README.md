@@ -54,7 +54,7 @@ flowchart LR
             CP["Yönetilen kontrol katmanı<br/>(API server, metrics-server)"]
             HPA["HPA<br/>CPU hedefi %50<br/>2–30 pod"]
             CA["Cluster Autoscaler<br/>1–3 düğüm"]
-            subgraph NP["Düğüm havuzu – VM Scale Set (Standard_B2s)"]
+            subgraph NP["Düğüm havuzu – VM Scale Set (Standard_B2s_v2)"]
                 P1["Pod"]
                 P2["Pod"]
                 P3["Pod ..."]
@@ -98,7 +98,7 @@ flowchart LR
 
 **Neden Azure?** Proje tanımında AKS ve GKE seçenekleri yer alıyor. **Azure for Students** aboneliği kredi kartı istemeden 100 USD kredi verir ve kredi bitince ücret çekmek yerine aboneliği durdurur; öğrenci için maliyet riski yoktur. AKS'in ücretsiz kontrol katmanı sayesinde kredi yalnızca düğüm VM'leri için harcanır. Google Cloud (GKE) kullanmak isteyenler için `infra/gke/` altında aynı deneyi kuran betikler de bulunur.
 
-**Neden Standard_B2s ve en fazla 3 düğüm?** Öğrenci aboneliklerinde bölge başına vCPU kotası düşüktür. B2s (2 vCPU, 4 GB) ucuz ve kotaya uygundur; 3 düğüm = 6 vCPU. Bu sınır, Cluster Autoscaler'ın 1 → 2 → 3 düğüme çıkışını göstermek için yeterlidir.
+**Neden italynorth, Standard_B2s_v2 ve en fazla 3 düğüm?** Azure for Students aboneliğindeki "Allowed resource deployment regions" politikası yalnızca switzerlandnorth, spaincentral, polandcentral, belgiumcentral ve italynorth bölgelerine izin verir (westeurope yasaktır). Kota bölge başına toplam 6 vCPU; BS ailesi (B2s) için 4, Bsv2 ailesi için 10 vCPU'dur. B2s ile en fazla 2 düğüm açılabilirken B2s_v2 (2 vCPU, 8 GB) ile 3 düğüm = 6 vCPU kotaya tam sığar. Bu sınır, Cluster Autoscaler'ın 1 → 2 → 3 düğüme çıkışını göstermek için yeterlidir.
 
 **Uygulama:** `app/main.py` içindeki FastAPI servisi `/work?n=1000000` isteğinde n'ye kadar asal sayıları saf Python döngüsüyle sayar. Bilerek CPU yoğun yazılmıştır, böylece her istek ölçülebilir CPU tüketir ve HPA tetiklenir. Yanıtta isteği işleyen pod ve düğüm adı döner; yük dengelemenin farklı podlara dağıldığı buradan görülebilir.
 
@@ -185,7 +185,7 @@ k6 bittikten sonra düğümlerin azaldığını görmek için Oturum 1 **10 daki
 ```bash
 pip install --user -r monitoring/requirements.txt
 python3 monitoring/plot_results.py --cluster results/cluster.csv --k6 results/k6.csv \
-  --node-price 0.048 --max-nodes 3 --out results/
+  --node-price 0.045 --max-nodes 3 --out results/
 ```
 
 **Yük profili (`loadtest/k6-autoscale.js`):**
@@ -207,9 +207,9 @@ python3 monitoring/plot_results.py --cluster results/cluster.csv --k6 results/k6
 | HPA hedefi | Ortalama CPU %50, min 2 / max 30 pod |
 | HPA scale-up | 15 sn'de %100 veya 4 pod (hangisi büyükse) |
 | HPA scale-down | 120 sn stabilizasyon, 30 sn'de en fazla %50 azaltma |
-| Düğüm tipi | Standard_B2s (2 vCPU, 4 GB) |
+| Düğüm tipi | Standard_B2s_v2 (2 vCPU, 8 GB) |
 | Cluster Autoscaler | min 1 / max 3 düğüm, scan-interval 10 sn, scale-down-unneeded-time 3 dk |
-| Bölge | westeurope (öğrenci politikasına göre değişebilir) |
+| Bölge | italynorth (öğrenci politikasının izin verdiği bölgelerden) |
 
 ## 7. Sonuçlar
 
@@ -244,11 +244,11 @@ python3 monitoring/plot_results.py --cluster results/cluster.csv --k6 results/k6
 - **Otomatik ölçekleme maliyeti** = Σ (her ölçüm aralığındaki düğüm sayısı × aralık süresi) × düğüm saatlik fiyatı
 - **Sabit kapasite maliyeti** = tepe yük için gereken düğüm sayısı (3) × toplam süre × saatlik fiyat
 
-Fiyat varsayımları (West Europe, isteğe bağlı fiyatlandırma; deney tarihinde [Azure fiyat hesaplayıcısından](https://azure.microsoft.com/pricing/calculator/) kontrol edilmeli):
+Fiyat varsayımları (Italy North, isteğe bağlı fiyatlandırma; deney tarihinde [Azure fiyat hesaplayıcısından](https://azure.microsoft.com/pricing/calculator/) kontrol edilmeli):
 
 | Kalem | Yaklaşık fiyat |
 |---|---|
-| Standard_B2s Linux VM (düğüm) | ~0.048 USD/saat |
+| Standard_B2s_v2 Linux VM (düğüm) | ~0.045 USD/saat |
 | AKS kontrol katmanı (Free tier) | 0 |
 | ACR Basic | ~0.167 USD/gün |
 | Standard Load Balancer + genel IP | ~0.03 USD/saat |
@@ -261,8 +261,8 @@ Fiyat varsayımları (West Europe, isteğe bağlı fiyatlandırma; deney tarihin
 
 | Senaryo | Düğüm-saat/ay | Aylık düğüm maliyeti |
 |---|---|---|
-| Sabit 3 düğüm (tepeye göre boyutlandırılmış) | 3 × 730 = 2190 | ~105.1 USD |
-| Otomatik ölçekleme (günde 4 saat 3 düğüm, kalan 20 saat 1 düğüm) | 3×4×30 + 1×20×30 = 960 | ~46.1 USD |
+| Sabit 3 düğüm (tepeye göre boyutlandırılmış) | 3 × 730 = 2190 | ~98.6 USD |
+| Otomatik ölçekleme (günde 4 saat 3 düğüm, kalan 20 saat 1 düğüm) | 3×4×30 + 1×20×30 = 960 | ~43.2 USD |
 
 Bu senaryoda otomatik ölçekleme düğüm maliyetini yaklaşık **%56** azaltır. Bedeli ise ölçekleme anında kısa süreli yanıt süresi artışıdır (yeni düğümün açılması birkaç dakika). Bunu azaltmak için `minReplicas` artırılabilir, düşük öncelikli "yer tutucu" (overprovisioning) podlar kullanılabilir; maliyeti daha da düşürmek için Spot VM'li ek düğüm havuzu eklenebilir.
 
