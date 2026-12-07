@@ -149,6 +149,8 @@ gh auth login                               # Cloud Shell'de bir kez, GitHub'a g
 export GH_REPO=<kullanici>/Bulut_Kubernetes
 ./infra/aks/01b-github-acr-token.sh         # ACR push token'ını GitHub secret'larına yazar
 gh workflow run build-push-acr.yml -R $GH_REPO && sleep 10 && gh run watch -R $GH_REPO
+# GitHub Actions kullanılamıyorsa imajı kümenin içinde Kaniko ile derle:
+# ./infra/aks/01c-build-in-cluster.sh
 ./infra/aks/02-build-and-deploy.sh          # kubectl apply, sonunda dış IP'yi yazar
 ```
 
@@ -309,6 +311,7 @@ Betik `proje7-rg` kaynak grubunu (küme, ACR, Log Analytics çalışma alanı, I
 - Öğrenci aboneliklerinde bölge ve VM boyutu politikaları ile düşük vCPU kotası vardır; `00-check.sh` bunları kurulumdan önce gösterir.
 - İkinci denemede `The VM size of Standard_B2s_v2 is not allowed in your subscription in location 'italynorth'` hatası alındı. Geçersiz bir VM boyutuyla `az aks create` çalıştırıldığında Azure izinli boyutları hata mesajında listeliyor; bu yöntemle diğer izinli bölgeler tarandı ve spaincentral seçildi (`00-check.sh` bu taramayı otomatik yapar).
 - `az acr build` çalıştırıldığında `TasksOperationsNotAllowed` hatası alındı: öğrenci aboneliklerinde ACR Tasks kapalı. İmaj derleme GitHub Actions'a taşındı; ACR'ye yalnızca push yetkili, kapsamı sınırlı bir ACR token'ı ile bağlanılıyor.
+- GitHub Actions iş akışı "account is locked due to a billing issue" nedeniyle başlamadı. Yedek olarak imaj, AKS kümesinin içinde çalışan bir **Kaniko** pod'u ile derlenip ACR'ye gönderildi (`01c-build-in-cluster.sh`); kaynak kod pod'a tar olarak stdin'den aktarılır, Docker daemon gerekmez.
 - İlk `az aks create` denemesi `RequestDisallowedByAzure` hatasıyla başarısız oldu: Container Insights eklentisi varsayılan Log Analytics çalışma alanını East US bölgesinde açmaya çalıştı ve bölge politikası buna izin vermedi. Çözüm olarak çalışma alanı izinli bir bölgede elle oluşturulup `--workspace-resource-id` ile kümeye verildi.
 - SONUÇ_YAZ: deney sırasında karşılaşılan ek sorunlar.
 
