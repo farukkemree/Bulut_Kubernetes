@@ -21,10 +21,10 @@ Video toplamda 8–10 dakika olmalı.
    - **Sekme B – Azure:** https://portal.azure.com → üstteki `>_` simgesi → Cloud Shell (Bash) açılır.
 2. Cloud Shell'e şunu yapıştır, Enter:
    ```
-   cd ~/Bulut_Kubernetes 2>/dev/null || (cd ~ && git clone -q https://github.com/farukkemree/Bulut_Kubernetes.git && cd Bulut_Kubernetes); export PATH=$HOME/bin:$PATH; export BASE_URL=http://68.221.245.116; az aks get-credentials -g proje7-rg -n autoscale-aks --overwrite-existing -o none; which k6 || echo "k6 yok, Claude'a yaz"
+   cd ~/Bulut_Kubernetes 2>/dev/null || (cd ~ && git clone -q https://github.com/farukkemree/Bulut_Kubernetes.git && cd Bulut_Kubernetes); export PATH=$HOME/bin:$PATH; export BASE_URL=http://68.221.245.116; az aks get-credentials -g proje7-rg -n autoscale-aks --overwrite-existing -o none; which k6 || (mkdir -p ~/bin && curl -sL https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-amd64.tar.gz | tar xz -C /tmp && mv /tmp/k6-v2.4.0-linux-amd64/k6 ~/bin/ && which k6)
    ```
-   ❓ Proje klasörüne girer, uygulamanın adresini kaydeder, Cloud Shell'i kümeye bağlar, k6'nın kurulu olup olmadığına bakar.
-   👀 Ekranda bir yol (/home/faruk/bin/k6) görmelisin. "k6 yok" yazarsa bana yaz.
+   ❓ Proje klasörüne girer, uygulamanın adresini kaydeder, Cloud Shell'i kümeye bağlar, k6 kurulu değilse indirip kurar.
+   👀 Ekranda bir yol (/home/faruk/bin/k6) görmelisin. Yol görünmezse bana yaz.
    📘 **Küme (AKS):** Uygulamayı çalıştıran sanal makinelerin hepsi ve onları yöneten Azure servisi. **k6:** Siteye sahte kullanıcı gönderip yük oluşturan program. **Cloud Shell:** Azure'un tarayıcı içindeki komut satırı; bilgisayarına bir şey kurmana gerek yok.
 3. Cloud Shell'in üst menüsünde **"Yeni oturum"** düğmesine bas. Yeni sekmede açılan ikinci terminale 2. adımdaki satırı **bir kez daha** yapıştır.
    Artık iki terminalin var: **Terminal 1** (ilk açılan) ve **Terminal 2** (yeni oturum).
