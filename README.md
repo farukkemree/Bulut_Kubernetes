@@ -6,6 +6,8 @@ Bu depo, bir REST API'nin **Azure Kubernetes Service (AKS)** üzerinde çalışt
 
 Bu README aynı zamanda proje raporudur.
 
+**Demo videosu:** https://youtu.be/6hmxJhbHlpY
+
 > Deney 7 Aralık 2026'da Azure for Students aboneliğinde (AKS, spaincentral) yapılmıştır. Ham veriler `results/` klasöründedir: `cluster.csv` (5 sn'de bir pod/düğüm/HPA durumu), `k6.csv.gz` (her isteğin ölçümü), `k6-output.txt` (k6 özeti), `summary.md` ve `autoscaling.png`.
 
 ---
