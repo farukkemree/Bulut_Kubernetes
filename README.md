@@ -114,7 +114,7 @@ flowchart LR
 ├── loadtest/               k6 yük testi senaryoları
 ├── monitoring/             Ölçüm toplama ve grafik/maliyet betikleri
 ├── results/                Deney çıktıları (grafikler, özet)
-├── docs/                   Ekran görüntüleri, demo videosu planı
+├── docs/                   Konsol ekran görüntüleri
 └── .github/workflows/ci.yml  Test + Docker derleme + manifest doğrulama
 ```
 
@@ -347,7 +347,8 @@ Bu projede **Claude (Anthropic)** yapay zekâ asistanı bir yardımcı olarak ku
 **Yapay zekâ yardımıyla hazırlananlar**
 - Uygulama kodu, kurulum/silme betikleri, k6 senaryosu, ölçüm ve grafik betiklerinin ilk sürümleri,
 - Azure Cloud Shell'de kurulum komutlarının çalıştırılması ve hata ayıklama,
-- Bu README raporunun taslağı.
+- Bu README raporunun taslağı,
+- Demo videosunun anlatım akışının planlanması.
 
 Kubernetes manifestleri, Dockerfile,tüm kod ve rapor öğrenci tarafından okunmuş ve anlaşılmıştır; demo videosunda ve görüşmede kodun açıklaması öğrenci tarafından yapılmaktadır.
 
