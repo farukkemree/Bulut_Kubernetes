@@ -349,8 +349,7 @@ Bu projede **Claude (Anthropic)** yapay zekâ asistanı bir yardımcı olarak ku
 **Yapay zekâ yardımıyla hazırlananlar**
 - Uygulama kodu, kurulum/silme betikleri, k6 senaryosu, ölçüm ve grafik betiklerinin ilk sürümleri,
 - Azure Cloud Shell'de kurulum komutlarının çalıştırılması ve hata ayıklama,
-- Bu README raporunun taslağı,
-- Demo videosunun anlatım akışının planlanması.
+- Bu README raporunun ve sunum metninin taslağı.
 
 Kubernetes manifestleri, Dockerfile,tüm kod ve rapor öğrenci tarafından okunmuş ve anlaşılmıştır; demo videosunda ve görüşmede kodun açıklaması öğrenci tarafından yapılmaktadır.
 
