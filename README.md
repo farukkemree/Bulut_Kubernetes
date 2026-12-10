@@ -246,13 +246,21 @@ python3 monitoring/plot_results.py --cluster results/cluster.csv --k6 results/k6
 3. **Kapasite kotaya takıldı.** HPA 26 pod istedi, ancak öğrenci aboneliğinin 6 vCPU kotası nedeniyle küme en fazla 3 düğüme (≈ 12 pod) büyüyebildi. Testin geri kalanında 14 pod sürekli Pending kaldı, CPU kullanımı %100–150 aralığında seyretti ve p95 yanıt süresi 8–12 sn bandında kaldı. Bu, otomatik ölçeklemenin **ancak üst sınırlar (maxNodes, abonelik kotası) izin verdiği kadar** işe yaradığını gösteriyor. Gerçek bir sistemde bu yük için ya kota artırılmalı ya da kod hızlandırılmalıdır.
 4. **Aşırı yükte podlar yeniden başladı.** Her uygulama podu test sırasında 3 kez yeniden başladı (`RESTARTS 3`). Tek worker'lı uvicorn süreci CPU limitine (500m) dayandığında `/healthz` isteğine 1 sn içinde yanıt veremedi, `livenessProbe` başarısız sayıldı ve kubelet podu yeniden başlattı. Grafikteki "hazır pod" çizgisinin 2.–4. dakikalar arasında 1'e düşmesi bunun sonucudur. Çözüm: liveness için daha uzun `timeoutSeconds`/`failureThreshold`, ayrı bir sağlık kontrolü thread'i veya worker sayısını artırmak.
 5. **Ölçek küçültme bilinçli olarak yavaş.** Yük bitince HPA 120 sn'lik stabilizasyon penceresi dolana kadar bekledi, sonra 30 sn'de bir yarıya indirerek ~5 dakikada 2 poda döndü. Cluster Autoscaler ise boş kalan düğümü 3 dakikalık `scale-down-unneeded-time` sonrasında boşaltıp sildi (3 → 2). Bu yavaşlık, yükün kısa süreli düşüp tekrar arttığı durumlarda gereksiz açma-kapamayı (flapping) önler.
-6. **Neden 1 düğüme inmedi?** Cluster Autoscaler durumu `scaleDown: NoCandidates` gösterdi. Kalan iki düğümün her biri, `requests` toplamına göre %50 kullanım eşiğinin üzerinde: 2 uygulama podu (2 × 250m) + metrics-server, konnectivity-agent, Azure Monitor ajanı gibi sistem podları. Yani `minReplicas: 2` ve sistem podlarıyla birlikte kümenin dengeli hâli 2 düğümdür. 1 düğüme inmek için `minReplicas: 1` yapılabilir veya `scale-down-utilization-threshold` yükseltilebilir.
+6. **Neden 1 düğüme inmedi?** Cluster Autoscaler durumu `scaleDown: NoCandidates` gösterdi. Kalan iki düğümün her biri, `requests` toplamına göre %50 kullanım eşiğinin üzerinde: 2 uygulama podu (2 × 250m) + metrics-server, konnectivity-agent, Azure Monitor ajanı gibi sistem podları. Yani `minReplicas: 2` ve sistem podlarıyla birlikte kümenin dengeli hâli 2 düğümdür. 1 düğüme inmek için `minReplicas: 1` yapılabilir veya `scale-down-utilization-threshold` yükseltilebilir. Not: Sonraki günlerde sistem podlarının yerleşimi değişince Cluster Autoscaler kümeyi 1 düğüme indirmiştir (Şekil 3).
 
-**Konsol ekran görüntüleri** (`docs/` klasörüne eklenecek):
-- Kubernetes services → autoscale-aks → Node pools (otomatik ölçekleme 1–3, düğüm sayısının arttığı an)
-- Kubernetes services → autoscale-aks → Workloads → autoscale-demo (replika sayısı)
-- Monitor → Insights → Containers → Nodes / Controllers sekmeleri (CPU ve düğüm sayısı grafikleri)
-- Cost Management → Cost analysis (harcama özeti)
+**Konsol ekran görüntüleri** (Azure portalı, 10 Aralık 2026):
+
+![proje7-rg kaynak grubu](docs/01-kaynak-grubu.png)
+*Şekil 2 – proje7-rg kaynak grubu: AKS kümesi (Spain Central), Container Registry, Log Analytics çalışma alanı ve Container Insights veri toplama kuralı.*
+
+![Düğüm havuzları](docs/02-dugum-havuzlari.png)
+*Şekil 3 – autoscale-aks → Düğüm havuzları: nodepool1 otomatik ölçeklendirme modunda. Yük olmadığı için düğüm sayısı alt sınır olan 1'e inmiş durumda.*
+
+![İş yükleri](docs/03-is-yukleri.png)
+*Şekil 4 – autoscale-aks → İş yükleri: autoscale-demo dağıtımı yük yokken HPA alt sınırı olan 2/2 podla çalışıyor. Diğerleri kube-system sistem bileşenleri.*
+
+![Maliyet analizi](docs/04-maliyet-analizi.png)
+*Şekil 5 – Cost Management → Maliyet analizi, Aralık 2026, kaynak grubu proje7-rg filtresi.*
 
 ## 8. Maliyet analizi
 
@@ -291,7 +299,7 @@ Bu kısa deneyde tasarruf %18,6'da kaldı, çünkü 23,5 dakikanın 13 dakikası
 
 Bu senaryoda otomatik ölçekleme düğüm maliyetini yaklaşık **%56** azaltır. Bedeli ise ölçekleme anında kısa süreli yanıt süresi artışıdır (yeni düğümün açılması birkaç dakika). Bunu azaltmak için `minReplicas` artırılabilir, düşük öncelikli "yer tutucu" (overprovisioning) podlar kullanılabilir; maliyeti daha da düşürmek için Spot VM'li ek düğüm havuzu eklenebilir.
 
-**Deney maliyeti:** Kurulumdan silmeye kadar küme yaklaşık 1–1,5 saat açık kaldı. Düğüm, ACR Basic, yük dengeleyici ve Log Analytics ile birlikte toplam maliyetin 0,5 USD'nin altında olması beklenir ve öğrenci kredisinden düşer. Kesin tutar Azure faturalandırma verisi 24–48 saat içinde oluşunca Cost Management → Cost analysis ekranından alınıp `docs/` klasörüne ekran görüntüsü olarak eklenecektir.
+**Gerçekleşen maliyet:** Cost Management ekranında (Şekil 5) proje7-rg kaynak grubu için Aralık 2026 toplamı **0,52 USD** görünür (Container Registry 0,52 USD, Log Analytics 0,00 USD). Bu filtreye AKS düğümleri (VM Scale Set), diskleri ve yük dengeleyici dahil değildir, çünkü AKS bunları otomatik oluşturduğu ayrı düğüm kaynak grubunda (`MC_proje7-rg_autoscale-aks_spaincentral`) faturalandırır. Küme deney ve demo videosu için yaklaşık 3,5 gün açık kaldı (çoğunlukla 1–2 düğüm). Düğüm fiyatına göre bu kısmın tahmini maliyeti birkaç USD'dir. Tüm tutar Azure for Students kredisinden düşer, karttan ücret alınmaz. Kaynak grubu silindiğinde düğüm kaynak grubu da otomatik silinir.
 
 ## 9. Güvenlik ve dayanıklılık
 
