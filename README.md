@@ -8,6 +8,8 @@ Bu README aynı zamanda proje raporudur.
 
 **Demo videosu:** https://youtu.be/6hmxJhbHlpY
 
+*Not: Video, anlatımın tamamını koruyabilmek için 1,3 kat hızlandırılmıştır ve süresi 8–10 dakikalık sınırı biraz aşmaktadır. Anlayışınız için teşekkür ederim.*
+
 > Deney 7 Aralık 2026'da Azure for Students aboneliğinde (AKS, spaincentral) yapılmıştır. Ham veriler `results/` klasöründedir: `cluster.csv` (5 sn'de bir pod/düğüm/HPA durumu), `k6.csv.gz` (her isteğin ölçümü), `k6-output.txt` (k6 özeti), `summary.md` ve `autoscaling.png`.
 
 ---
